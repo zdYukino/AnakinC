@@ -1,0 +1,93 @@
+{
+  "blocking_findings": [],
+  "evidence_sha256": {
+    "legacy-native-tests.log": "f2cd56d034b0aa91907d701cbc418a078c7f84de71aad5c1238eca3c0189fcc8",
+    "native-gate-build.cmake": "7d16e730efd7427eb67ba9d7b4f853a474165cd9703573dea4297ae592ff9320",
+    "native-source-linkage.txt": "8cdd26523e112457978fcfc2591cdd7ef89c4e7a001e353f8f1abf6d1dc4af8f",
+    "native-source-validation.json": "b6f91b7f4c0bd1e1ecc723d21f121f5ec83a60d6bf6029a727d12485b187030e"
+  },
+  "fixed_finding": "Approved checkpoint/contract/artifact release lock and runtime compiled ONNX byte identity",
+  "legacy_passed": [
+    "inference_wait_contracts",
+    "startup_mux_contracts",
+    "direct_policy_handover_contracts"
+  ],
+  "native_driver_command": [
+    "/home/zdyukino/workspace/AnakinC/anakin_mc/build/foundation-source-gate/build/anakin_mc_foundation_trace",
+    "/home/zdyukino/workspace/AnakinC/anakin_mc/assets/models/g1/foundationloco",
+    "/home/zdyukino/workspace/AnakinC/anakin_mc/log/foundation-source-gate/reference.input.txt",
+    "/home/zdyukino/workspace/AnakinC/anakin_mc/log/foundation-source-gate/native.trace.jsonl"
+  ],
+  "native_driver_sha256": "c0d29cd191837428606a7f51cf9f42b6b8c6d408553115f11416a0490135cd43",
+  "negative_checks": {
+    "approved_checkpoint_identity": {
+      "diagnostic": "Approved checkpoint identity differs from independent release lock",
+      "pass": true
+    },
+    "approved_policy_identity": {
+      "diagnostic": "Approved artifact identity differs from independent release lock: policy",
+      "pass": true
+    },
+    "artifact_hash": {
+      "diagnostic": "Artifact SHA256 mismatch: kinematics",
+      "pass": true
+    },
+    "native_compiled_contract": {
+      "diagnostic": "Foundation sidecar differs from the compiled checkpoint contract",
+      "pass": true
+    },
+    "native_compiled_policy": {
+      "diagnostic": "Foundation policy SHA256 mismatch with the compiled approved model",
+      "pass": true
+    },
+    "native_geometry_identity": {
+      "diagnostic": "Foundation URDF differs from the approved training geometry",
+      "pass": true
+    },
+    "native_tensor_signature": {
+      "diagnostic": "Foundation graph tensor signature mismatch",
+      "pass": true
+    },
+    "semantic_contract": {
+      "diagnostic": "Approved artifact identity differs from independent release lock: contract",
+      "pass": true
+    }
+  },
+  "no_commits_performed": true,
+  "prior_checks": {
+    "cpp_headers_and_sha256_werror": "passed",
+    "native_ort_pinocchio_build_link_and_run": "passed; authoritative owner-executed gate reviewed",
+    "python_ruff": "passed; corrected final sources unchanged from reviewed staging",
+    "python_syntax": "passed"
+  },
+  "reference_frames": 4,
+  "rejected_inputs_per_frame": 4,
+  "reviewed_sources_sha256": {
+    "cmake/FoundationPolicy.cmake": "86ed3d22265466debf4e164cbd1912ed7150aa3b160e01cf2bc2863b04ae6691",
+    "include/anakin_mc/foundation_policy.hpp": "e8f1de10e15cb1c3fc40b644a080de2c3f9e923d06013b59c12b4ac5ee137399",
+    "include/anakin_mc/sha256.hpp": "3314bf621e71b881d9909708558c2154d0aa0fb32b603d189379b807cccfab58",
+    "scripts/foundationloco.lock.json": "8e7e6f798fc503c6809bf6447ad16afd92200de1512d1ee3aadd34e8f1afdde2",
+    "scripts/generate_foundation_profile.py": "a240d99903cac2e9888a335054c1bfd86183384f3d4f67a64bc1ebbde2ac1ea0",
+    "src/foundation_policy.cpp": "1642bf0f4791de094fff07c1e1864834b0557b37c4fd5b692363d01f821b44a3",
+    "tests/foundation_reference.py": "511384d47d35df0a3166136c4f5ce9789f1b0cf66cf5050a7bfe64fbaa5db480",
+    "tests/foundation_sha256.cpp": "fad80105b7a62aa562ae697b26c65dc6ea30700f06435b499984412b5ed047f4",
+    "tests/foundation_trace.cpp": "0e0b509cd4cc36c596b4af55d5de6685892f4856d430e9e975e3406f91b0679d"
+  },
+  "schema_version": 1,
+  "separate_pending_work": [
+    "task02 automatic source dependency/installed packaging",
+    "task04+ whole-system torso/schema/mode/runtime integration",
+    "user manual locomotion acceptance; hardware outside this task"
+  ],
+  "status": "passed_native_numerical_gate",
+  "worst_absolute_errors": {
+    "canonical_q_ref": 3.5119148833473446e-07,
+    "five_link_origins": 2.2576050140443726e-08,
+    "history_measurements": 2.384185791015625e-07,
+    "history_previous_actions": 1.3969838619232178e-06,
+    "measured_frame_fields": 2.384185791015625e-07,
+    "previous_raw_action": 1.3969838619232178e-06,
+    "raw_action": 1.817941665649414e-06,
+    "repeat_first_frame_warmup": 5.960464477539063e-08
+  }
+}

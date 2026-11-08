@@ -1,0 +1,28 @@
+{
+  "worktree": "/tmp/foundation-clean-ui-elpjy4o1",
+  "base_revision": "fba790cddf03c27165b8fe3b811e04b46c98279e",
+  "patch": "/tmp/anakin-foundation-ui-own.patch",
+  "purpose": "Verify own UI change on clean HEAD independently of preserved user work",
+  "checks": {
+    "typecheck": {
+      "exit_code": 0,
+      "log": "/tmp/foundation-clean-ui-elpjy4o1/typecheck.log",
+      "log_sha256": "ac1fafc7acbb845e5d84c2c15ee0cc5074ba42c38d27d364a1e28a3957b360e8"
+    },
+    "tests": {
+      "exit_code": 0,
+      "log": "/tmp/foundation-clean-ui-elpjy4o1/tests.log",
+      "log_sha256": "7ce305536b4804a02f878d33a0359c9bda90b2ae1c9c99a3a8a73ff21ad503d0"
+    },
+    "build": {
+      "exit_code": 0,
+      "log": "/tmp/foundation-clean-ui-elpjy4o1/build.log",
+      "log_sha256": "c3fb6e230a52d5a32fe18e8b7125e1f2ac2bb00215f7857b5c4d489cda193e04"
+    }
+  },
+  "result": "passed",
+  "test_files": 7,
+  "tests": 35,
+  "patch_sha256": "c2afa59d72267c66428abbeecfdd96642c2912f84a2f8fd57bc12f98b6da26e1",
+  "scope": "Own four-file patch applied to clean ENV HEAD without pre-existing App/format/locale/test work; typecheck,35tests,build all pass."
+}

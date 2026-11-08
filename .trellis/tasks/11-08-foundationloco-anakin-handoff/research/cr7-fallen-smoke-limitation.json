@@ -1,0 +1,22 @@
+{
+  "result": "physical_cr7_natural_return_not_passed",
+  "manual_acceptance": "pending_user",
+  "capture": "anakin_mc/log/foundation-live-20261108-2",
+  "foundation_samples_before_switch": 72,
+  "legacy_loco_entered": true,
+  "cr7_entered": true,
+  "cr7_sample_count_before_failure": 39,
+  "last_finite_raw_action_max_abs": 9.930913736693734e+37,
+  "failure": "Nonfinite model output",
+  "runtime_response": "Fault, motor authority revoked",
+  "first_recorded_foundation_base_z_m": 0.06367248296737671,
+  "interpretation": "The existing unsupported scene freely fell while Disarmed; entering CR7 on this fallen state is outside a validated locomotion condition. Preserve legacy numeric behavior. This run does not establish real natural return or switching quality. Offline completion/return/rearm checks passed separately.",
+  "scope": "Existing downstream robot unchanged, no hardware",
+  "raw_evidence_sha256": {
+    "mc-trace.jsonl": "8732532921b58302a8b9dee92d329743293505a8fc1a2492908a79f3b6b0aca6",
+    "sim-receipt.jsonl": "26d620e090a2af0b620d88700f6c9a8f3feb4c490c32942b84f5288ede826b0b",
+    "web-telemetry.jsonl": "91b789bd66379aab5a3663b5649eda85aefe35486a7f62c06777fec30e39b623",
+    "driver-summary.json": "ee5f97d2564834dbd8563f286fb4c749632f805685f40ef17037dab40533d88d",
+    "launcher.log": "754ff9ec344b3e7ad0c92eb9a8dccd5dac3404be0132fdde3c5f4a5266f8fa0e"
+  }
+}

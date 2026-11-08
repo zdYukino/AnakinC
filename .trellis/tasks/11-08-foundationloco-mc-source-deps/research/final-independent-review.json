@@ -1,0 +1,65 @@
+{
+  "task": "11-08-foundationloco-mc-source-deps",
+  "reviewed_at_utc": "2026-11-08T13:32:35.675062+00:00",
+  "branch": "codex/foundationloco-deployment",
+  "lock_sha256": "13ad92da2c34f8eb082c74e41d8c5d745fb37905fe873049e836b62f879eed09",
+  "managed_identity": "e71b2ea11c1f3498ee6c73b8b04ec2b1e141a7684d198074858ad4661e99d6df",
+  "locked_source_archives": 21,
+  "source_built_components": [
+    "boost",
+    "console_bridge",
+    "eigen",
+    "onnxruntime",
+    "pinocchio",
+    "tinyxml2",
+    "urdfdom",
+    "urdfdom_headers"
+  ],
+  "normal_entry": {
+    "command": "ANAKIN_DEPS_OFFLINE=1 ./build.sh --jobs 2 --test",
+    "log": "/home/zdyukino/workspace/AnakinC/anakin_mc/log/build-20261108T131809-150931.log",
+    "ctest_passed": 7,
+    "ctest_failed": 0,
+    "warm_source_cache_reused": 8
+  },
+  "preflight": {
+    "command": "ANAKIN_LAUNCH_CHECK_ONLY=1 ./em_run.sh",
+    "pass": true,
+    "installed_runtime_checker_pass": true,
+    "foundation_bundle_release_lock_pass": true
+  },
+  "loader": {
+    "installed_node": "/home/zdyukino/workspace/AnakinC/anakin_mc/install/anakin_mc/lib/anakin_mc/anakin_mc_node",
+    "runpath": "$ORIGIN/deps",
+    "runtime_directory": "/home/zdyukino/workspace/AnakinC/anakin_mc/install/anakin_mc/lib/anakin_mc/deps",
+    "non_platform_dependency_origin": "installed source-built closure",
+    "unresolved_libraries": []
+  },
+  "actual_relocation_check": {
+    "managed_identity": "e71b2ea11c1f3498ee6c73b8b04ec2b1e141a7684d198074858ad4661e99d6df",
+    "real_source_runtime_copy": "/tmp/anakin-mc-source-runtime-m33g2cw1/prefix",
+    "installed_checker_pass": true,
+    "pinocchio_closure_relocated_pass": true,
+    "actual_ort_native_api_version": "1.20.1",
+    "normal_build_entry": "subsequently passed normal offline 7/7"
+  },
+  "lightweight_integrity_contracts_passed": 11,
+  "reviewed_latest_t5_files": [
+    "CMakeLists.txt",
+    "em_run.sh",
+    "README.md"
+  ],
+  "latest_t5_dependency_regressions": [],
+  "source_compile_logs": [
+    "/home/zdyukino/workspace/AnakinC/anakin_mc/.deps/log/ort-bootstrap.log",
+    "/home/zdyukino/workspace/AnakinC/anakin_mc/.deps/log/pin-manager.log"
+  ],
+  "cache_migration": {
+    "audit": "/home/zdyukino/workspace/AnakinC/anakin_mc/.deps/install/onnxruntime-fd7de7d5bb5bb281/share/anakin-source-build/bootstrap-audit.json",
+    "method": "audited local native source-bootstrap output; production cold-build manager has no binary fallback"
+  },
+  "limitations": [
+    "Native Linux x86_64 source recipe; cross compilation and hardware/walking acceptance are outside task02."
+  ],
+  "ownership": "Implementation and independent package verification done; task metadata/commit handled by parent."
+}

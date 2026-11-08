@@ -14,9 +14,13 @@ cd AnakinC
 ./em_run.sh
 ```
 
-`boostup.sh` 按父仓锁定的提交初始化 submodule、检查系统依赖，并下载和校验官方 ONNX Runtime 1.20.1。未检测到 Unitree SDK2 时会从官方仓库拉取并安装到 `thirdparty/`，再次执行会复用本地安装；有未提交子仓改动时停止，干净子仓则更新到部署锁。无需 `git submodule update --remote`。
+`boostup.sh` 按父仓锁定的提交初始化 submodule、检查系统依赖，并调用 MC 的源码依赖准备器，自动校验、拉取并构建 ORT 1.20.1、Pinocchio 3.8.0 及使用的传递依赖。未检测到 Unitree SDK2 时会从官方仓库拉取并安装到 `thirdparty/`，再次执行会复用本地安装；有未提交子仓改动时停止，干净子仓则更新到部署锁。无需 `git submodule update --remote`。
 
 `em_run.sh` 默认启动 G1 MuJoCo、仿真模式 ENV、MC 和遥测 UI；浏览器打开 http://127.0.0.1:8765/ 并连接数据源。SDK 是接口库，无需启动。默认在 Unitree 遥控、实体 Joy 和显式激活的网页输入之间自动仲裁，无需终端输入。Ctrl+C、SIGTERM 或任一组件退出都会清理本次启动的进程。UI 首次启动可能安装依赖并构建前端。
+
+默认行走入口为 FoundationLoco，保留 ASAP Loco 和 CR7；启动仍处于 Disarmed。
+构建、Align/Hold、模式切换、胸部 IMU、速度配置及人工验收步骤见
+[FoundationLoco 部署手册](docs/foundationloco-deployment.md)。
 
 首次使用还需按 [Unitree MuJoCo 安装说明](unitree_mujoco/readme.md) 准备 MuJoCo 3.3.6 和模拟器系统依赖，然后编译模拟器。若 `boostup.sh` 自动安装了 Unitree SDK2，请将其安装前缀加入 CMake 搜索路径：
 
@@ -64,7 +68,7 @@ AnakinC/
 ├── tests/                   # 使用假子进程的编排回归
 ├── anakin_sdk/              # submodule；消息、服务和合同
 ├── anakin_env/              # submodule；执行、输入与 SDK 通信
-├── anakin_mc/               # submodule；推理、默认模型与 .deps/ORT
+├── anakin_mc/               # submodule；推理、部署包与 .deps/ 源码依赖
 └── unitree_mujoco/          # submodule；官方 G1 仿真器
 ```
 
@@ -75,7 +79,6 @@ AnakinC/
 ```sh
 /path/to/anakin_sdk/build.sh
 ANAKIN_SDK_PREFIX=/path/to/anakin_sdk/install/anakin_sdk /path/to/anakin_env/build.sh --test
-python3 /path/to/anakin_mc/scripts/setup_ort.py
 ANAKIN_SDK_PREFIX=/path/to/anakin_sdk/install/anakin_sdk /path/to/anakin_mc/build.sh --test
 
 ANAKIN_SDK_PREFIX=/path/to/anakin_sdk/install/anakin_sdk /path/to/anakin_env/em_run.sh --sim
@@ -89,14 +92,14 @@ ENV 单独入口沿用默认 `real`；父仓联合入口默认 `sim`。单仓默
 初始化不会执行 sudo，也不会安装系统软件包。需要先配置 ROS 2 Humble 软件源并安装开发依赖，例如：
 
 ```sh
-sudo apt install build-essential cmake git python3 python3-yaml \
+sudo apt install build-essential cmake git curl patch python3 python3-yaml \
   libyaml-cpp-dev libsdl2-dev libx11-dev \
   ros-humble-ros-base ros-humble-rosidl-default-generators \
   ros-humble-common-interfaces ros-humble-unique-identifier-msgs \
   ros-humble-rmw-fastrtps-cpp
 ```
 
-Unitree SDK2 默认先查找 `/usr/local`，缺失时克隆官方仓库到 `thirdparty/unitree_sdk2`，并安装到 `thirdparty/unitree_sdk2-install`；源代码和安装结果会保留并复用，不自动更新。`UNITREE_SDK2_PREFIX` 显式指定时只检查该位置，不自动安装或覆盖。CMake 要求 3.19+；ROS 接口生成默认使用系统 `/usr/bin/python3`。
+Unitree SDK2 默认先查找 `/usr/local`，缺失时克隆官方仓库到 `thirdparty/unitree_sdk2`，并安装到 `thirdparty/unitree_sdk2-install`；源代码和安装结果会保留并复用，不自动更新。`UNITREE_SDK2_PREFIX` 显式指定时只检查该位置，不自动安装或覆盖。MC 的源码依赖要求 CMake 3.26+；Ubuntu 22.04 默认 CMake 3.22 不足，请将较新版本加入 `PATH`，或用 `ANAKIN_CMAKE` 指定它的可执行文件。ROS 接口生成默认使用系统 `/usr/bin/python3`。
 
 | 变量 | 用途 / 默认 |
 | --- | --- |
@@ -107,17 +110,25 @@ Unitree SDK2 默认先查找 `/usr/local`，缺失时克隆官方仓库到 `thir
 | `ANAKIN_SDK_PREFIX` | 单仓构建/运行和联合启动选择 SDK；父构建固定使用本仓 SDK |
 | `ANAKIN_ENV_PREFIX` / `ANAKIN_MC_PREFIX` | 联合启动显式选择两个安装前缀 |
 | `ANAKIN_PREFIX` | 单仓启动时选择该包安装；联合启动使用上面两个专用变量 |
-| `ONNXRUNTIME_ROOT` | 自备 ORT 1.20.1；默认 `anakin_mc/.deps/onnxruntime-linux-x64-1.20.1` |
+| `ANAKIN_CMAKE` | MC 源码依赖和 MC 构建使用的 CMake；默认 `PATH` 中的 `cmake`，要求 3.26+ |
+| `ANAKIN_DEPS_BUILD_JOBS` / `ANAKIN_ORT_BUILD_JOBS` | MC 第三方 / ORT 源码编译并行数；各为 2，与 MC `--jobs` 独立 |
+| `ANAKIN_SOURCE_CACHE` | 可选本地源码归档目录；文件名和 SHA256 必须匹配 MC source lock |
+| `ANAKIN_DEPS_OFFLINE` | 设为 `1`，只使用完整且校验通过的 MC 源码缓存 |
 | `ANAKIN_ASSETS` | 覆盖 MC 模型资源根目录，保留原模型目录结构 |
 | `ANAKIN_LOCO_MODEL` / `ANAKIN_MIMIC_MODEL` | 分别覆盖两个 ONNX 文件 |
 
-MC 自带默认模型并将其安装到 `share/anakin_mc/assets/`。ORT 从固定官方 NuGet 归档提取原生库、头文件与许可证，校验 SHA256；下载缓存与解压产物均在 MC 的 `.deps/`。离线初始化可使用：
+MC 自带部署模型并将其安装到 `share/anakin_mc/assets/`。全部使用的 MC 第三方库由固定源码构建；完整 URL、版本 / commit 和 SHA256 见 [源码锁](anakin_mc/cmake/dependencies.lock.json)，构建与缓存说明见 [MC 源码依赖说明](anakin_mc/docs/source-dependencies.md)。归档、源码、构建和依赖安装均位于 MC 的 `.deps/`；原生 `./build.sh` 会自动准备依赖，无需单独运行初始化脚本。已安装的 MC 携带共享库闭包、许可与源码构建记录，启动优先加载并校验自己的库。
+
+本地源码归档可交给初始化入口，或在已有完整缓存时直接离线重建：
 
 ```sh
-./boostup.sh --ort-archive /path/to/microsoft.ml.onnxruntime.1.20.1.nupkg
+./boostup.sh --source-cache /path/to/locked-source-archives --offline
+ANAKIN_DEPS_OFFLINE=1 ./build.sh --test
 ```
 
-显式 `ONNXRUNTIME_ROOT` 只校验并使用，不自动覆盖或下载到指定目录。额外 ROS 参数逐 token 传递，例如：
+`--offline` 仅控制 MC 依赖下载；Git 子模块初始化和缺失时的 Unitree SDK2 初始化仍沿用原有流程。`--ort-archive` / NuGet 二进制初始化已明确拒绝，`ONNXRUNTIME_ROOT` 二进制运行覆盖也已停用；不能用旧 ORT 二进制缓存代替源码构建。
+
+额外 ROS 参数逐 token 传递，例如：
 
 ```sh
 ./em_run.sh --env-ros-arg=-p --env-ros-arg=use_sim_time:=false \
@@ -126,7 +137,7 @@ MC 自带默认模型并将其安装到 `share/anakin_mc/assets/`。ORT 从固�
 
 ## 版本更新与验证
 
-父仓 gitlink 是部署版本的唯一选择；`.gitmodules` 的 URL 指向三个独立远端。初始化不追踪远端最新分支。更新时在对应子仓分支提交和测试，先发布子仓提交，再提交父仓 gitlink。
+父仓 gitlink 是部署版本的唯一选择；`.gitmodules` 的 URL 指向四个独立远端。初始化不追踪远端最新分支。更新时在对应子仓分支提交和测试，先发布子仓提交，再提交父仓 gitlink。
 
 SDK 的安装元数据记录其实际 Git HEAD。修改 SDK 时先提交 SDK，将最终提交写入 ENV/MC 的 `anakin_sdk.revision`，再成套重建和验证；旧产物会被启动器拒绝。即便仅修改 SDK 文档或构建脚本，也需要更新锁。
 
@@ -140,4 +151,4 @@ SDK 的安装元数据记录其实际 Git HEAD。修改 SDK 时先提交 SDK，�
 
 原 workspace 同级项目与旧 `anakin_cpp_ws` 保留原状。ENV 原有未提交 UI 不在本部署基线内。子仓历史集成测试/检查点可能保留旧路径，属于历史或显式开发工具。
 
-本次构建、离线检查与运行边界见 [部署基线验证](docs/validation.md)。
+FoundationLoco 当前交付及人工验收入口见 [部署手册](docs/foundationloco-deployment.md)；此前基础工程的历史检查保留在 [部署基线验证](docs/validation.md)。

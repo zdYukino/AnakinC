@@ -12,14 +12,17 @@ def main():
     missing = []
     if platform.system() != "Linux" or platform.machine() != "x86_64":
         missing.append("Ubuntu 22.04 x86_64 is the supported deployment platform")
-    for command in ("git", "cmake", "c++", "make"):
+    cmake = os.environ.get("ANAKIN_CMAKE") or "cmake"
+    cc = os.environ.get("CC") or "gcc"
+    cxx = os.environ.get("CXX") or "g++"
+    for command in ("git", cmake, cc, cxx, "make", "curl", "patch"):
         if not shutil.which(command):
             missing.append(f"missing executable: {command}")
-    if shutil.which("cmake"):
-        version = subprocess.check_output(["cmake", "--version"], text=True).splitlines()[0]
+    if shutil.which(cmake):
+        version = subprocess.check_output([cmake, "--version"], text=True).splitlines()[0]
         match = re.search(r"(\d+)\.(\d+)", version)
-        if not match or tuple(map(int, match.groups())) < (3, 19):
-            missing.append("CMake >= 3.19 is required")
+        if not match or tuple(map(int, match.groups())) < (3, 26):
+            missing.append(f"CMake >= 3.26 is required for MC source dependencies (selected {cmake}); set ANAKIN_CMAKE")
     ros = Path(os.environ.get("ROS_PREFIX") or f'/opt/ros/{os.environ.get("ROS_DISTRO") or "humble"}')
     for relative in ("setup.bash", "share/ament_cmake/cmake/ament_cmakeConfig.cmake",
                      "share/rclcpp/cmake/rclcppConfig.cmake",

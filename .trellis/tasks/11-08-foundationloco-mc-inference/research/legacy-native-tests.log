@@ -1,0 +1,62 @@
+Start testing: Nov 08 21:01 CST
+----------------------------------------------------------
+1/3 Testing: inference_wait_contracts
+1/3 Test: inference_wait_contracts
+Command: "/home/zdyukino/workspace/AnakinC/anakin_mc/build/anakin_mc/anakin_mc_wait_test"
+Directory: /home/zdyukino/workspace/AnakinC/anakin_mc/build/anakin_mc
+"inference_wait_contracts" start time: Nov 08 21:01 CST
+Output:
+----------------------------------------------------------
+MC inference waiting contracts passed
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"inference_wait_contracts" end time: Nov 08 21:01 CST
+"inference_wait_contracts" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/3 Testing: startup_mux_contracts
+2/3 Test: startup_mux_contracts
+Command: "/home/zdyukino/workspace/AnakinC/anakin_mc/build/anakin_mc/anakin_mc_startup_test"
+Directory: /home/zdyukino/workspace/AnakinC/anakin_mc/build/anakin_mc
+"startup_mux_contracts" start time: Nov 08 21:01 CST
+Output:
+----------------------------------------------------------
+PASS canonical startup first/midpoint/terminal boundaries and transaction reset
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"startup_mux_contracts" end time: Nov 08 21:01 CST
+"startup_mux_contracts" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/3 Testing: direct_policy_handover_contracts
+3/3 Test: direct_policy_handover_contracts
+Command: "/home/zdyukino/workspace/AnakinC/anakin_mc/build/anakin_mc/anakin_mc_policy_handover_test" "/home/zdyukino/workspace/AnakinC/anakin_mc/assets/models/g1/asap/dec_loco/20250109_231507-noDR_rand_history_loco_stand_height_noise-decoupled_locomotion-g1_29dof/model_6600.onnx" "/home/zdyukino/workspace/AnakinC/anakin_mc/assets/models/g1/asap/mimic/CR7_level1/model_191500.onnx"
+Directory: /home/zdyukino/workspace/AnakinC/anakin_mc/build/anakin_mc
+"direct_policy_handover_contracts" start time: Nov 08 21:01 CST
+Output:
+----------------------------------------------------------
+Loco stand targets, observed reference and independent histories passed
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"direct_policy_handover_contracts" end time: Nov 08 21:01 CST
+"direct_policy_handover_contracts" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 08 21:01 CST
+
+offline =   0.02 sec*proc
+
+runtime =   0.02 sec*proc
+
+startup =   0.00 sec*proc
+
+transition =   0.02 sec*proc
+
+waiting =   0.00 sec*proc
+

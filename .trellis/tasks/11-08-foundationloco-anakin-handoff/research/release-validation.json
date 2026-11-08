@@ -1,0 +1,136 @@
+{
+  "result": "passed_final_release_content",
+  "manual_acceptance": "pending_user",
+  "hardware_started": false,
+  "approved_by_user": "同意本地提交",
+  "verified_at_utc": "2026-11-08T15:25:48.165603+00:00",
+  "revisions": {
+    "AUSIM_mjlab_amp": "a230e9e8a7747fdf55aa9f9649ff3d2d1d4097a0",
+    "anakin_sdk": "d5b3554404353973bd604789866a953ca6258e25",
+    "anakin_env": "741d78dad0250648952d63fc7122b97b43ec3c31",
+    "anakin_mc": "a3915099103a11ced87043da154b78ad7b914207",
+    "unitree_mujoco": "396602669068cd15b5557a76287961f22984291b"
+  },
+  "parent_commit": "The AnakinC commit containing this record; obtain its SHA with git rev-parse HEAD. Its four gitlinks select the child revisions above.",
+  "normal_root_build": {
+    "command": "ANAKIN_DEPS_OFFLINE=1 ./build.sh --jobs 2 --test",
+    "exit_code": 0,
+    "logs": {
+      "anakin_sdk": "anakin_sdk/log/build-20261108T151918-182835.log",
+      "anakin_env": "anakin_env/log/build-20261108T151920-183073.log",
+      "anakin_mc": "anakin_mc/log/build-20261108T151922-183851.log"
+    },
+    "env_offline_tests": 26,
+    "mc_source_offline_tests": 8
+  },
+  "installed_sdk_identity": {
+    "schema_version": 4,
+    "schema_id": "anakin.g1.canonical29.v4",
+    "sdk_source_and_install": "d5b3554404353973bd604789866a953ca6258e25",
+    "env_source_lock_and_installed_runtime": "d5b3554404353973bd604789866a953ca6258e25",
+    "mc_source_lock_and_installed_runtime": "d5b3554404353973bd604789866a953ca6258e25"
+  },
+  "bundle": {
+    "directory": "anakin_mc/assets/models/g1/foundationloco",
+    "training_commit": "a230e9e8a7747fdf55aa9f9649ff3d2d1d4097a0",
+    "manifest_sha256": "36ca11446e1a92e85f594d42a2da1d0f18365dae850b8a9e438b26d71ee5fe99",
+    "stable_approved_artifacts": {
+      "contract": {
+        "file": "policy.observations.json",
+        "sha256": "914ac399bcb7cfb1d12898289e323bbd291eeae89821616a154c3ef9c3192433"
+      },
+      "kinematics": {
+        "file": "kinematics.urdf",
+        "sha256": "1a53e061b779eed7ac14cb75662e41e4922f7fad781878db5d45f1b45890bc21"
+      },
+      "policy": {
+        "file": "policy.onnx",
+        "sha256": "cbcff047b11944cb048e886bb52ed1ecbf327b6dd0c6b23bab40016c8ed147e5"
+      },
+      "reference": {
+        "file": "reference_samples.json",
+        "sha256": "337badd5c20b1284ec6d05bee76ead3795afa0fc5bcce69fa0c956d81483708a"
+      }
+    },
+    "all_six_installed_files_match_source": true,
+    "post_commit_export_verify_exit_code": 0,
+    "source_file_digests_match": true
+  },
+  "source_dependencies": {
+    "source_build": true,
+    "managed_identity": "e71b2ea11c1f3498ee6c73b8b04ec2b1e141a7684d198074858ad4661e99d6df",
+    "lock_sha256": "13ad92da2c34f8eb082c74e41d8c5d745fb37905fe873049e836b62f879eed09",
+    "components": [
+      "boost",
+      "console_bridge",
+      "eigen",
+      "onnxruntime",
+      "pinocchio",
+      "tinyxml2",
+      "urdfdom",
+      "urdfdom_headers"
+    ],
+    "installed_runtime_integrity_check_exit_code": 0
+  },
+  "startup_preflight": {
+    "command": "./em_run.sh --sim --dry-run",
+    "exit_code": 0
+  },
+  "runtime_evidence": "runtime-chain-validation.json",
+  "runtime_critical_source_files_unchanged": {
+    "anakin_sdk/include/anakin_sdk/contract.hpp": "b473804ddbaae02aaa8d0d2d461356a9951f003337d89142e4f9d3f044c8644f",
+    "anakin_sdk/include/anakin_sdk/torso_imu.hpp": "e61a7b7a79d12873aefe0313a3d47385cc1690a7d88df2523f5314c01e578e82",
+    "anakin_sdk/include/anakin_sdk/foundation_profile.hpp": "075e35a8879f93568f7f777f46f49b35080c17e467c00f84326d5e9eb595b1ec",
+    "anakin_sdk/include/anakin_sdk/simulation_profile.hpp": "9e128a615f52247a807d3df14a4c85104f10fc797724c90e4951eb78fc3d3896",
+    "anakin_sdk/msg/RobotStateFrame.msg": "7ce2f162524a33aa717674efc6a12b4f8efb62e257a1098fddc70ffab6d85012",
+    "anakin_env/src/gate.cpp": "be1e28a6b96844a2b61acdf212b3d12e1d960c4f56fe85cd6f4db4bd266d658b",
+    "anakin_env/src/runtime.cpp": "6e997a2bc39bc5634921386fcbd2d07551deac39c5be061183f3ec9e5397a2ed",
+    "anakin_env/src/native_node.cpp": "e1f6dcf49aba2f2d4db4f64854c603a5343be8e13bd17abbe6174b7efa23e75f",
+    "anakin_env/src/input/input.cpp": "6c208f44556831344ff5f3fc3a807c8c9216d8ebc788db660b010051d8a9c128",
+    "anakin_env/src/transport.cpp": "97ac51edff2939a0d7b964c615c1599a237e9beb748fd69a5e20054c74c062a1",
+    "anakin_env/include/anakin_env/feedback.hpp": "389f5ba8df4b9bb5c51c212da1d6a9c579613d5ec631fdff4858b4b8a756a45f",
+    "anakin_env/include/anakin_env/torso_feedback.hpp": "e4e38253e9d3fb32f6c410e7bc296a3ea6d31e8756a849d63272e52055374a99",
+    "anakin_env/config/inputs.yaml": "83b0beb596a1cdb14c9f49060c3e92f530c1d64f3c87ad3bce41308cc936d9f5",
+    "anakin_env/config/real.yaml": "ceb238ecfb07edb8a783654b3406fcfb3f8ddb8c8fd8dc041fd7c8efa30717ee",
+    "anakin_env/config/sim.yaml": "173c07f225dd6c03d937f7032f3aa789271aff915ab70e7d674f96fc00af3c9d",
+    "anakin_mc/src/policy.cpp": "c8d8f907e1ad9b8ee372bdf9a622319e599fa388c092ccf5b666b533f4799440",
+    "anakin_mc/src/node.cpp": "dc583b369f539468623ae51c7d7b2666e799326787a4026012891a382ec830d1",
+    "unitree_mujoco/simulate/src/unitree_sdk2_bridge.h": "4ded48d302bb09d8fc8e30a5599d69567f17e466d72f800c3d05facebc554044",
+    "unitree_mujoco/simulate/src/command_trace.h": "701298c5e92c3bd1bb7bea439cfc14123f133e6b8ebfec2c26ec4809566a66af",
+    "unitree_mujoco/tests/command_trace.cpp": "4b73f54b9c7b19f8f2a3ef7d8ba1f6dd2d60d59b53144aded62a5382b63c27e2"
+  },
+  "user_files_byte_preserved": {
+    "/home/zdyukino/workspace/AUSIM_mjlab_amp": {
+      ".archify/explainer-g1-amp-flat-20261107/candidate.archify.md": "537fab5be67345e0e7ff46b452c58a2426ccc28e27a9fa3a791f3151b22c6521",
+      "README.md": "4ccb255b3bf5ecb9453db64db68c5230ec41b586483ce7762cccc6628416cc04",
+      "docs/unitree-g1-amp-flat-task-report.delivery.json": "cbb644b611b395eca96e78ada6e1f8f51d1cb5a607739e7c683fdf41bcc30251",
+      "docs/unitree-g1-amp-flat-task-report.finalize-summary.json": "263f3f4fa61745e4ad8ac7e60ec44ca75029b8f3dff5a729307248f5a2c47b92",
+      "docs/unitree-g1-amp-flat-task-report.finalize.json": "2afca647b510765af93666670c4b68035f303e96d930e1034b48553d0377bc9e",
+      "docs/unitree-g1-amp-flat-task-report.html": "0280ae756cfef34d051cac434a04ca99b23aa078fc3c31ad2d06f774bacd2e26"
+    },
+    "/home/zdyukino/workspace/AnakinC/anakin_env": {
+      "ui/src/App.tsx": "40d1e7cefea3d5e2ab738ead2737642a8385ad1a30c9376cb9c0a57d209f77cb",
+      "ui/src/core/format.ts": "4d6f4611ef61bfc90b932ab0b94c30b4b85b4c83e88ca5ab1eda14af631bbe0b",
+      "ui/tests/format.test.ts": "6d370b33ebd6fb69416f46de48ba46e7474497065628822be63f864e2ea634a2",
+      "ui/src/locales/zh-CN.json": "7defd96bef6cebfd6e273c467dc1674fc8c74ac30e97fbec24beeb9a858d1e5c"
+    }
+  },
+  "git_whitespace": {
+    "native_and_other_project_paths": "passed strict git diff --cached --check",
+    "reviewed_format_exceptions": [
+      ".agents/skills/trellis-channel/references/command-reference.md",
+      ".agents/skills/trellis-meta/references/local-architecture/workspace-memory.md",
+      ".trellis/tasks/11-08-foundationloco-anakin-handoff/research/own-ui.patch",
+      ".trellis/tasks/11-08-foundationloco-mc-inference/research/legacy-native-tests.log"
+    ],
+    "reason": "Literal unified-diff empty-context prefixes, intentional Markdown two-space linebreaks, and original generated-reference/raw-test-log EOF blank lines. No source/evidence bytes normalized."
+  },
+  "pending_human_items": [
+    "standing and walking quality on retained downstream plant",
+    "configured velocity envelope capability",
+    "real CR7 natural completion/return and transition quality",
+    "actual browser visual/WebGL walkthrough"
+  ],
+  "known_failed_trial": "cr7-fallen-smoke-limitation.json",
+  "scope": "Same functional implementation as the original71-target live capture. Final committed source, SDK locks, export provenance and installed identities were rebuilt and checked separately. Parent gitlinks are checked against these exact child heads before committing this release tree."
+}

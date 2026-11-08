@@ -1,0 +1,18 @@
+{
+  "result": "passed",
+  "scope": "standard-library diagnostic fixture; no DDS, simulator or hardware",
+  "compile_returncode": 0,
+  "fixture_returncode": 0,
+  "receipt_records": 2,
+  "error_records": 1,
+  "checks": [
+    "disabled trace does not inspect commands",
+    "zero default cache excluded",
+    "unchanged CRC suppressed",
+    "29 SDK-order fields and applied ctrl preserved",
+    "record visible before writer destruction",
+    "invalid path fails explicitly",
+    "nonfinite values produce valid error JSON and disable tracing"
+  ],
+  "stdout": "PASS disabled/no-cache/CRC-change/finite-JSON/flush/failure trace contracts"
+}

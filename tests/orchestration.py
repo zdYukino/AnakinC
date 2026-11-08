@@ -264,12 +264,15 @@ if "-S" in sys.argv and os.environ.get("TEST_FAIL_CONFIG"):
     ros = root / "fake ROS"
     ros.mkdir()
     (ros / "setup.bash").write_text(":\n")
-    ort = root / "anakin_mc/.deps/onnxruntime-linux-x64-1.20.1"
-    (ort / "include").mkdir(parents=True)
-    (ort / "lib").mkdir()
-    (ort / "include/onnxruntime_cxx_api.h").touch()
-    (ort / "lib/libonnxruntime.so").touch()
-    (ort / "VERSION_NUMBER").write_text("1.20.1\n")
+    # Observe the real MC build entry calling its source preparer; this fixture
+    # never downloads or builds third-party code and needs no old binary cache.
+    source_scripts = root / "anakin_mc/scripts"
+    source_scripts.mkdir()
+    (source_scripts / "setup_deps.py").write_text("""import json, os
+from pathlib import Path
+with open(os.environ["TEST_COMMANDS"], "a") as out:
+    out.write(json.dumps(["prepare-source-deps", str(Path(__file__).resolve().parents[1])]) + "\\n")
+""")
     env = environment(root)
     env.update(PATH=f"{tools}:{env['PATH']}", ROS_PREFIX=str(ros), TEST_COMMANDS=str(record))
     (root / "anakin_env/build.sh").rename(root / "anakin_env/build.saved")
@@ -286,6 +289,12 @@ if "-S" in sys.argv and os.environ.get("TEST_FAIL_CONFIG"):
         require(command[command.index("-B") + 1] == str(repo / "build" / repo.name), "Local build directory")
         require(f"-DCMAKE_INSTALL_PREFIX={repo}/install/{repo.name}" in command, "Local install prefix")
     require(any("--parallel" in command and "3" in command for command in commands), "Forward parallelism")
+    source_steps = [index for index, command in enumerate(commands) if command[0] == "prepare-source-deps"]
+    require(len(source_steps) == 1, "MC automatically prepares source dependencies once per package build")
+    sdk_install = next(index for index, command in enumerate(commands) if "--install" in command and str(root / "anakin_sdk/build/anakin_sdk") in command)
+    mc_configure = next(index for index, command in enumerate(commands) if "-S" in command and str(root / "anakin_mc") in command)
+    require(sdk_install < source_steps[0] < mc_configure, "Prepare MC sources after SDK install and before MC configure")
+    require(not (root / "anakin_mc/.deps/onnxruntime-linux-x64-1.20.1").exists(), "MC composition needs no prebuilt ORT fixture")
     record.unlink()
     env["TEST_FAIL_CONFIG"] = "1"
     result = subprocess.run([str(root / "build.sh")], env=env, cwd="/tmp",

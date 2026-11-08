@@ -1,0 +1,40 @@
+{
+  "checked_at_utc": "2026-11-08T13:34:54.761707+00:00",
+  "scope": "UI capability contract; backend/real browser integration owned by parent",
+  "commands": [
+    {
+      "command": "npm run typecheck",
+      "exit_code": 0
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "files_passed": 8,
+      "tests_passed": 37,
+      "duration_seconds": 1.74
+    },
+    {
+      "command": "npm run build",
+      "exit_code": 0,
+      "warning": "existing Three.js output chunk exceeds 500 kB"
+    },
+    {
+      "command": "git diff --check -- <four UI paths>",
+      "exit_code": 0
+    }
+  ],
+  "source_sha256": {
+    "ui/src/components/WebControl.tsx": "fc32d371ec9cf78398c84c1363ef1d5867ac23768117c888f5db52915618ec8b",
+    "ui/src/core/i18n.ts": "c38e2999408829f58e5d6c1abf9f003966043dfe0d9b8eb2c3bfbf024ecc6131",
+    "ui/src/locales/zh-CN.json": "7defd96bef6cebfd6e273c467dc1674fc8c74ac30e97fbec24beeb9a858d1e5c",
+    "ui/tests/web-control.test.tsx": "126560bb8f9fb943322b024c3c89b6246426f2c2b777463e6db300da6c13448a"
+  },
+  "user_content_preserved": {
+    "ui/src/App.tsx": true,
+    "ui/src/core/format.ts": true,
+    "ui/src/locales/zh-CN.json": true,
+    "ui/tests/format.test.ts": true
+  },
+  "browser_walkthrough": "pending parent full-stack simulator launch; unit tests mock Canvas/WebGL",
+  "walking_acceptance": "pending user manual acceptance"
+}

@@ -1,0 +1,8 @@
+{
+  "managed_identity": "e71b2ea11c1f3498ee6c73b8b04ec2b1e141a7684d198074858ad4661e99d6df",
+  "real_source_runtime_copy": "/tmp/anakin-mc-source-runtime-m33g2cw1/prefix",
+  "installed_checker_pass": true,
+  "pinocchio_closure_relocated_pass": true,
+  "actual_ort_native_api_version": "1.20.1",
+  "normal_build_entry": "pending root execution"
+}

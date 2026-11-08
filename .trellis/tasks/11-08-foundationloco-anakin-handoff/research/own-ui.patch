@@ -1,0 +1,155 @@
+diff --git a/ui/src/components/WebControl.tsx b/ui/src/components/WebControl.tsx
+index acda531..b07c114 100644
+--- a/ui/src/components/WebControl.tsx
++++ b/ui/src/components/WebControl.tsx
+@@ -36,6 +36,10 @@ export function WebControlPanel({ onJoy, joyOpen }: { onJoy: () => void; joyOpen
+           {t('Current state')}
+           <b>{t(control?.state || 'AWAITING')}</b>
+         </span>
++        <span>
++          {t('Requested state')}
++          <b>{t(control?.requestedState || 'AWAITING')}</b>
++        </span>
+         <span>
+           {t('Control source')}
+           <b>{t(control?.activeSource || 'none')}</b>
+diff --git a/ui/src/core/i18n.ts b/ui/src/core/i18n.ts
+index 44bc66f..082970e 100644
+--- a/ui/src/core/i18n.ts
++++ b/ui/src/core/i18n.ts
+@@ -4,6 +4,7 @@ import zhCN from '../locales/zh-CN.json';
+ export type Language = 'en' | 'zh-CN';
+ export const LANGUAGE_KEY = 'aerospace.locale.v1';
+ const catalog: Readonly<Record<string, string>> = zhCN;
++const englishLabels: Readonly<Record<string, string>> = { foundationloco: 'FoundationLoco' };
+ const listeners = new Set<() => void>();
+ 
+ export function readSavedLanguage(): Language {
+@@ -53,7 +54,7 @@ const patterns = Object.entries(catalog)
+     };
+   });
+ export function t(message: string, values: Record<string, string | number> = {}): string {
+-  let translated = language === 'zh-CN' ? catalog[message] : message;
++  let translated = language === 'zh-CN' ? catalog[message] : (englishLabels[message] ?? message);
+   if (language === 'zh-CN' && translated === undefined) {
+     for (const pattern of patterns) {
+       const match = message.match(pattern.regex);
+diff --git a/ui/tests/web-control.test.tsx b/ui/tests/web-control.test.tsx
+index 598cf03..04f45d1 100644
+--- a/ui/tests/web-control.test.tsx
++++ b/ui/tests/web-control.test.tsx
+@@ -97,6 +97,95 @@ it('requires explicit activation and honors authoritative actions instead of the
+   expect(screen.getByRole('complementary', { name: 'Real-time joint angles' })).toBeTruthy();
+ });
+ 
++it('keeps Foundation requests distinct from active state and follows mode height capabilities', () => {
++  const actions = {
++    ...status().actions,
++    foundationloco: true,
++    asap_loco: true,
++    asap_cr7: true,
++    height_up: false,
++    height_down: false,
++  };
++  const live = (overrides: Record<string, unknown> = {}) =>
++    status({ owned: true, leased: true, active_source: 'web', actions, ...overrides });
++  telemetry.activateWeb();
++  telemetry.packet(live({ state: 'hold', requested_state: 'hold' }));
++  render(<App />);
++  const commands = screen.getByRole('complementary', { name: 'Web commands' });
++  const state = () => within(commands).getByText('Current state').querySelector('b')?.textContent;
++  const requested = () =>
++    within(commands).getByText('Requested state').querySelector('b')?.textContent;
++  fireEvent.click(within(commands).getByRole('button', { name: 'FoundationLoco' }));
++  expect(socket.sent.at(-1)?.action).toBe('foundationloco');
++  expect(state()).toBe('hold');
++  expect(requested()).toBe('hold');
++
++  act(() =>
++    telemetry.packet(
++      live({
++        state: 'preparing',
++        requested_state: 'foundationloco',
++        actions: { ...actions, foundationloco: false, asap_loco: false, asap_cr7: false },
++      }),
++    ),
++  );
++  expect(state()).toBe('preparing');
++  expect(requested()).toBe('FoundationLoco');
++  act(() => telemetry.packet(live({ state: 'foundationloco', requested_state: 'foundationloco' })));
++  expect(state()).toBe('FoundationLoco');
++  const sent = socket.sent.length;
++  for (const name of ['height_up', 'height_down']) {
++    const button = within(commands).getByRole('button', { name }) as HTMLButtonElement;
++    expect(button.disabled).toBe(true);
++    fireEvent.click(button);
++  }
++  expect(socket.sent).toHaveLength(sent);
++  fireEvent.click(within(commands).getByRole('button', { name: 'asap_loco' }));
++  expect(socket.sent.at(-1)?.action).toBe('asap_loco');
++  fireEvent.click(within(commands).getByRole('button', { name: 'asap_cr7' }));
++  expect(socket.sent.at(-1)?.action).toBe('asap_cr7');
++
++  act(() => {
++    setLanguage('zh-CN');
++    telemetry.packet(
++      live({
++        state: 'fault',
++        requested_state: 'foundationloco',
++        actions: {
++          ...actions,
++          foundationloco: false,
++          asap_loco: false,
++          asap_cr7: false,
++          clear_fault: true,
++        },
++      }),
++    );
++  });
++  expect(within(commands).getByText('故障')).toBeTruthy();
++  expect(within(commands).getByText('请求状态').querySelector('b')?.textContent).toBe(
++    'FoundationLoco',
++  );
++  expect(
++    (within(commands).getByRole('button', { name: 'FoundationLoco' }) as HTMLButtonElement)
++      .disabled,
++  ).toBe(true);
++
++  act(() => {
++    setLanguage('en');
++    telemetry.packet(
++      live({
++        state: 'asap_loco',
++        requested_state: 'asap_loco',
++        actions: { ...actions, height_up: true, height_down: true },
++      }),
++    );
++  });
++  const height = within(commands).getByRole('button', { name: 'height_up' }) as HTMLButtonElement;
++  expect(height.disabled).toBe(false);
++  fireEvent.click(height);
++  expect(socket.sent.at(-1)?.action).toBe('height_up');
++});
++
+ it('opens a floating Joy, uses shoulder combinations, and clears axes/buttons when closed or unfocused', () => {
+   telemetry.activateWeb();
+   telemetry.packet(status({ owned: true, leased: true, active_source: 'web' }));
+diff --git a/ui/src/locales/zh-CN.json b/ui/src/locales/zh-CN.json
+--- a/ui/src/locales/zh-CN.json
++++ b/ui/src/locales/zh-CN.json
+@@ -450,6 +450,7 @@
+   "damping": "阻尼",
+   "align": "姿态对齐",
+   "hold": "保持站姿",
++  "foundationloco": "FoundationLoco",
+   "asap_loco": "切换 ASAP Loco",
+   "asap_cr7": "切换 ASAP CR7",
+   "clear_fault": "清除故障",
+@@ -525,6 +526,7 @@
+   "Engineering workstation · ROS2 gateway v1 · G1 29 DOF": "工程工作站 · ROS2 Gateway v1 · G1 29 自由度",
+   "CONTROL READY": "可启用控制",
+   "TELEMETRY CONNECTION": "遥测连接",
++  "Requested state": "请求状态",
+   "preparing": "策略准备中",
+   "fault": "故障"
+ }

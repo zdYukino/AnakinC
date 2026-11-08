@@ -1,0 +1,96 @@
+{
+  "result": "passed_foundation_software_chain",
+  "manual_acceptance": "pending_user",
+  "hardware_started": false,
+  "capture_directory": "anakin_mc/log/foundation-live-20261108-3",
+  "normal_launch_command": [
+    "/home/zdyukino/workspace/AnakinC/em_run.sh",
+    "--sim",
+    "--input",
+    "web",
+    "--mc-ros-arg=-p",
+    "--mc-ros-arg=trace_jsonl:=/home/zdyukino/workspace/AnakinC/anakin_mc/log/foundation-live-20261108-3/mc-trace.jsonl"
+  ],
+  "display": {
+    "isolated_virtual_display": ":98",
+    "reason": "Existing X0 has no monitor; normal GLFW launch initially aborted",
+    "system_display_changed": false,
+    "package_receipt": "/tmp/foundation-xvfb/receipt.json"
+  },
+  "sdk_schema_version": 4,
+  "sdk_schema_id": "anakin.g1.canonical29.v4",
+  "foundation_samples": 71,
+  "simulator_receipt_records": 1039,
+  "native_receipt_matched_foundation_targets": 71,
+  "dimensions": {
+    "history": 666,
+    "frame": 111,
+    "history_length": 6,
+    "raw_action": 29,
+    "pd_reference": 29,
+    "fk_points": 5
+  },
+  "worst_native_q_reference_error": 0.0,
+  "native_kp_and_kd_equal_exported_float32": true,
+  "worst_simulator_pd_mapping_error": 0.0,
+  "direct_torso": {
+    "topic": "rt/secondary_imu",
+    "frame": "imu_in_torso",
+    "parent": "torso_link",
+    "max_receive_age_ns": 4610011,
+    "max_age_including_consumer_hold_ns": 8520209,
+    "max_receive_skew_ns": 4519391,
+    "configured_age_budget_ns": 20000000,
+    "configured_skew_budget_ns": 10000000
+  },
+  "execution": {
+    "initial_state": "disarmed",
+    "align_to_hold": true,
+    "foundation_preparing_to_active": true,
+    "foundation_height_actions_disabled": true,
+    "small_command_xyz": [
+      0.20000000298023224,
+      -0.20000000298023224,
+      -0.10000000149011612
+    ],
+    "source_pause_causes_fault": true,
+    "fault_does_not_auto_clear": true,
+    "sdk_publish_count_at_fault": 1843,
+    "sdk_publish_count_stops_in_fault": true,
+    "explicit_clear_returns_disarmed": true,
+    "sim_strict_deadlines": false
+  },
+  "limits": [
+    "No stable standing or walking claimed: this Disarmed scene freely fell before Align/MC activation.",
+    "Real CR7 natural completion/return not passed: previous three-mode capture -2 entered both legacy modes, then CR7 on fallen state produced Nonfinite model output after ~0.8s and correctly faulted. Offline return/rearming tests passed; physical switch quality remains manual.",
+    "Source-pause live check pauses the owned simulator, so both lowstate and secondary stop. Independent task04 DDS fixture separately verifies secondary-only age expiration.",
+    "Simulator trace proves received cached native command mapping to mj_data ctrl, not actuator execution or hardware behavior.",
+    "Browser tool reported no enabled browser and iab unavailable; DOM checks and live gateway contract passed, visual/WebGL inspection remains manual.",
+    "Captured SDK/ENV/MC sources are uncommitted on the same old HEAD revision locks. Final approved commits and SDK-lock rebuild remain pending."
+  ],
+  "raw_evidence_sha256": {
+    "mc-trace.jsonl": "283241205e1067559d174f3e512be56956d543b7ac941dcca2a571a8ba1e97ad",
+    "sim-receipt.jsonl": "bd215e2909907f0ae501e2ab1ae110fe47de10ef85aa80d4d2c23fcee57c40dd",
+    "web-telemetry.jsonl": "88a3e044df892066e861f272d35e90508c3a31f94cbb127cb56b46ddfb54fb63",
+    "driver-summary.json": "472493dd2f54a425c4fbe3b71f4c33e3d0707bcc15e0e0b8773681b0f8cb62ca",
+    "launcher.log": "7f900b3b842b60cb6fe07db38b2ed1c25da34ecf51077cde2798897132fabad0"
+  },
+  "base_revisions": {
+    "anakin_sdk": {
+      "head": "0f405a08f9a97f74ba0744d2cae0ce0688f47193",
+      "dirty_at_capture": true
+    },
+    "anakin_env": {
+      "head": "fba790cddf03c27165b8fe3b811e04b46c98279e",
+      "dirty_at_capture": true
+    },
+    "anakin_mc": {
+      "head": "68d6536acaebc37fbe2798bab44e0f6bb39e244f",
+      "dirty_at_capture": true
+    },
+    "unitree_mujoco": {
+      "head": "1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d",
+      "dirty_at_capture": true
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "result": "passed_current_software_chain_audit_with_final_versioning_pending",
+  "reviewer": "/root/runtime_check",
+  "active_task": "11-08-foundationloco-anakin-handoff",
+  "unresolved_code_findings": [],
+  "independent_checks": [
+    {
+      "command": "python3 tests/orchestration.py",
+      "cwd": "AnakinC",
+      "exit_code": 0,
+      "scope": "Hermetic build order/failure, domain/args, preflight, signals, cleanup and source-preparer composition; no actuation"
+    },
+    {
+      "command": "python3 tests/unitree_setup.py",
+      "cwd": "AnakinC",
+      "exit_code": 0,
+      "scope": "Hermetic Unitree bootstrap/prefix, exact source-cache/offline forwarding, NuGet refusal before side effects and dirty-submodule protection"
+    },
+    {
+      "command": "python3 tests/command_trace.py",
+      "cwd": "unitree_mujoco",
+      "exit_code": 0,
+      "scope": "Strict C++17 compile and fixture: disabled/no-default-cache/CRC-change/finite JSON/flush/explicit-failure behavior; no DDS or simulator"
+    },
+    {
+      "command": "./em_run.sh --dry-run",
+      "cwd": "AnakinC",
+      "exit_code": 0,
+      "scope": "Real installed ENV/MC/SDK+bundle preflight; correct current G1 scene and lo/domain31, ROS domain87, UI setup; no nodes started"
+    },
+    {
+      "command": "python3 scripts/verify_runtime_deps.py --prefix install/anakin_mc",
+      "cwd": "anakin_mc",
+      "exit_code": 0
+    },
+    {
+      "command": "bash -n boostup.sh build.sh em_run.sh; python3 -m py_compile scripts/check_dependencies.py tests/orchestration.py tests/unitree_setup.py; git diff --check",
+      "cwd": "AnakinC",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check; python3 -m py_compile tests/command_trace.py tests/torso_imu.py",
+      "cwd": "unitree_mujoco",
+      "exit_code": 0
+    }
+  ],
+  "raw_evidence_independent_validation": {
+    "capture": "anakin_mc/log/foundation-live-20261108-3",
+    "all_5_recorded_file_sha256_match": true,
+    "foundation_mc_target_count": 71,
+    "native_receipt_count": 1039,
+    "distinct_exact_native_receipts_for_foundation_targets": 71,
+    "no_sim_command_trace_error_records": true,
+    "all_history_666_action_29_qref_29_fk_15_finite": true,
+    "fk_trace_equals_latest_frame_fk_slice": true,
+    "policy_qref_equals_default_plus_per_joint_scale_times_raw_action": true,
+    "all_native_q_exact_float32_published_target": true,
+    "all_native_kp_kd_exact_exported_float32": true,
+    "all_matched_applied_ctrl_exact_native_pd_formula": true,
+    "representative_target_epoch_seq_and_env_sdk_request_instance_association": true,
+    "torso_age_plus_local_hold_within_20ms_and_skew_within_10ms": true,
+    "initial_disarmed_sdk_count_zero": true,
+    "height_capability_disabled_while_foundation_active": true,
+    "observed_pause_to_fault_ms": 61.757243,
+    "sdk_publish_count_at_fault": 1843,
+    "sdk_publish_count_constant_after_fault": true,
+    "fresh_fault_frames_after_source_resume": 5,
+    "explicit_clear_final_state": "disarmed"
+  },
+  "trace_semantics_review": [
+    "The bridge control formula is unchanged; the new conditional diagnostic is after ctrl assignment under the original lowcmd mutex",
+    "Disabled trace does not inspect command values; no simulation plant/dynamics/control parameters change",
+    "Records report actual simulator subscriber-cache values and their ctrl mapping; they do not claim physical execution or hardware receipt",
+    "Nonzero changed CRC records are deduplicated diagnostics, not a DDS packet count or physical step count",
+    "Data-source pause in the captured live failure stops both lowstate and secondary; secondary-only expiry has separate task04 DDS fixture evidence"
+  ],
+  "limits_preserved": [
+    "No stable standing/walking/full-speed or hardware outcome is certified; user acceptance remains pending_user",
+    "Prior capture -2 activated both legacy modes but CR7 on a fallen plant produced Nonfinite model output after about 0.8s and faulted; live natural CR7 return did not pass, while offline FSM return/rearming did",
+    "Browser inventory was empty and IAB unavailable; UI DOM37 tests and live gateway are distinct from unverified real browser/WebGL visual acceptance",
+    "Display issue from initial capture -1 and prior failed capture -2 remain recorded, not replaced by successful -3 evidence"
+  ],
+  "pending_before_released_version_complete": [
+    "Approved final work commit batch must commit SDK and synchronize both consumer anakin_sdk.revision locks, rebuild coherent installed metadata and parent gitlinks; the captured developer builds honestly identify old base HEAD plus dirty source",
+    "Upstream export manifest must be regenerated after export source commit so source provenance names the final implementation revision"
+  ],
+  "manual_acceptance": "pending_user",
+  "hardware_started": false,
+  "reviewed_file_sha256": {
+    "boostup.sh": "1b781b04bcea778839194fcbf5878dfbb391e8a8f508c7f5e2b851a80072b108",
+    "README.md": "db21e820b27f93c92e8fd6a066bf86aea85b2af32dc728445d43d062d243ecd4",
+    "scripts/check_dependencies.py": "d62d9c7ac9d666291e8e6caac7b89e90a81b7bb5a62cd2671b4886c4576d5804",
+    "tests/orchestration.py": "96e74d6e523ab91c8cdea5c8e1d2cdb515b2cda1ae28ad0122649cc25715d622",
+    "tests/unitree_setup.py": "b2065f499cdee1b7486e05e78dde4720b02676452c38a61b0ab4d12815f3fa99",
+    "docs/foundationloco-deployment.md": "5d45d9d120bb360ede88997cd10902740e46736480b7c74b561ef2c547770cb2",
+    "unitree_mujoco/simulate/src/unitree_sdk2_bridge.h": "4ded48d302bb09d8fc8e30a5599d69567f17e466d72f800c3d05facebc554044",
+    "unitree_mujoco/simulate/src/command_trace.h": "701298c5e92c3bd1bb7bea439cfc14123f133e6b8ebfec2c26ec4809566a66af",
+    "unitree_mujoco/tests/command_trace.cpp": "4b73f54b9c7b19f8f2a3ef7d8ba1f6dd2d60d59b53144aded62a5382b63c27e2",
+    "unitree_mujoco/tests/command_trace.py": "a992ac8e71eed18cde35cc6f34b59ec6d377431ca0bdc922dccfd972f6e0662f",
+    "anakin_env/docs/standalone-operation.md": "2fcad0f6882075ff027eb33d949512e9655dfb1361a495e18589a9e0d85a139a",
+    ".trellis/tasks/11-08-foundationloco-anakin-deployment/manual-acceptance.md": "9cef87e6990d340f966518df2258ad62cbe1266d3eacaeaf4af6cf94c07b5222",
+    ".trellis/spec/backend/index.md": "364ff70fbeb464a9e7aebcd5f1830bbf6bb06c212d10469fb919f2d04700e1f0",
+    ".trellis/spec/backend/foundationloco-source-build.md": "9e4f385c60f0ec6139e0625bf7290439a270f1f125db0c4bc71d261172649294",
+    ".trellis/spec/backend/foundationloco-runtime.md": "dda160465ec4f5b5dfe8165135f7397b72557cd84509e6d22c2208b1646df539",
+    ".trellis/tasks/11-08-foundationloco-anakin-handoff/research/live-smoke-driver.py": "4954281a0faf878dda73f9761dbd0e6f4deb86599a5e613c80b0a969cf40b46f",
+    ".trellis/tasks/11-08-foundationloco-anakin-handoff/research/analyze-live-capture.py": "2b486e38855e43bdb388af930aa8078d1329346b641cbb4890691ba9b06aeccc",
+    ".trellis/tasks/11-08-foundationloco-anakin-handoff/research/cr7-fallen-smoke-limitation.json": "94f9afbae9b2de2b636e641c91cda1da145c09bf9f12f4650916589fc28bf896"
+  },
+  "documentation_followup": {
+    "result": "passed",
+    "parent_manual_acceptance": "Updated from planning template to actual passed software-chain evidence and pending_user checklist; final SDK/locks/gitlinks remain explicitly pending_final_review",
+    "deployment_manual": "71/71 native receipt, direct torso timing, source-stop scope, CR7 fallen-state failure and unavailable visual browser limits all preserved",
+    "code_specs": "Source-build and runtime specs match current implementation and each contains all seven required sections; backend index links both",
+    "relative_markdown_targets_checked": 35,
+    "all_relative_targets_exist": true,
+    "archived_research": [
+      "live-smoke-driver.py",
+      "analyze-live-capture.py",
+      "cr7-fallen-smoke-limitation.json"
+    ],
+    "new_runtime_started": false,
+    "root_full_offline_build": "Running in parent session at narrow-review time; final result is owned by parent"
+  }
+}

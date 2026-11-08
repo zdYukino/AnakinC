@@ -1,19 +1,31 @@
 #!/usr/bin/env bash
 set -euo pipefail
 repo=$(cd -- "$(dirname -- "$(realpath -- "${BASH_SOURCE[0]}")")" && pwd)
-archive=()
-if (( $# )); then
+source_args=()
+usage() {
+ cat <<'EOF'
+Usage: ./boostup.sh [--source-cache DIR] [--offline]
+Initialize locked submodules, prepare Unitree SDK2 if needed, check prerequisites,
+and build MC's checksum-locked ORT/Pinocchio dependencies from source.
+--source-cache DIR supplies exact source archives named by anakin_mc/cmake/dependencies.lock.json.
+--offline disables MC dependency downloads; Git/Unitree initialization is unchanged.
+EOF
+}
+while (( $# )); do
  case "$1" in
-  --help|-h)
-   echo 'Usage: ./boostup.sh [--ort-archive /path/to/microsoft.ml.onnxruntime.1.20.1.nupkg]'
-   echo 'Initialize submodules, prepare Unitree SDK2 if needed, check dependencies, and prepare ORT.'
-   exit 0 ;;
-  --ort-archive)
-   [[ $# == 2 && -f $2 ]] || { echo '--ort-archive requires an existing file' >&2; exit 2; }
-   archive=(--archive "$(realpath -e -- "$2")") ;;
+  --help|-h) usage; exit 0 ;;
+  --source-cache)
+   [[ $# -ge 2 ]] || { echo '--source-cache requires an existing directory' >&2; exit 2; }
+   [[ -d "$2" ]] || { echo '--source-cache requires an existing directory' >&2; exit 2; }
+   source_args+=(--source-cache "$(realpath -e -- "$2")")
+   shift 2 ;;
+  --offline) source_args+=(--offline); shift ;;
+  --ort-archive|--ort-archive=*)
+   echo '--ort-archive / NuGet binaries are no longer supported; use --source-cache DIR with locked source archives.' >&2
+   exit 2 ;;
   *) echo 'Unknown option; see ./boostup.sh --help' >&2; exit 2 ;;
  esac
-fi
+done
 # Refuse conflicted or dirty submodules; clean checkouts follow the deployment lock.
 while IFS= read -r line; do
  case "${line:0:1}" in
@@ -53,5 +65,5 @@ if [[ -z ${UNITREE_SDK2_PREFIX:-} ]] && ! unitree_sdk2_present "/usr/local"; the
 fi
 python=${ANAKIN_PYTHON:-/usr/bin/python3}
 "$python" "$repo/scripts/check_dependencies.py"
-"$python" "$repo/anakin_mc/scripts/setup_ort.py" "${archive[@]}"
+"$python" "$repo/anakin_mc/scripts/setup_deps.py" "${source_args[@]}"
 echo 'Initialization complete. Run ./build.sh --test, then ./em_run.sh.'

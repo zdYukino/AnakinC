@@ -1,0 +1,18 @@
+{
+  "scope": "planning artifacts only",
+  "result": "passed",
+  "tasks": 8,
+  "all_status": "planning",
+  "prd_design_implement_sets": 8,
+  "parent_child_backlinks": "passed",
+  "dependency_dag": "passed",
+  "mc_offline_gate_precedes_whole_system": "passed",
+  "markdown_links_checked": 28,
+  "context_targets_exist": "passed",
+  "native_trellis_context_validation": "8 of 8 task.py validate commands passed",
+  "source_heads_checkpoint_and_preexisting_status_preserved": true,
+  "deployment_implemented": false,
+  "dependency_builds_or_model_inference_run": false,
+  "manual_acceptance": "pending_user",
+  "git_commits_created": false
+}

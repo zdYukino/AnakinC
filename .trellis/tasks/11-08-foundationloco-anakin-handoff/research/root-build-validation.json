@@ -1,0 +1,28 @@
+{
+  "result": "passed",
+  "command": "ANAKIN_DEPS_OFFLINE=1 ./build.sh --jobs 2 --test",
+  "exit_code": 0,
+  "scope": "normal root build in coherent schema4 working trees before final approved commits",
+  "sdk_version": 4,
+  "env_offline_tests": 26,
+  "mc_source_offline_tests": 8,
+  "logs": {
+    "anakin_sdk": {
+      "log": "anakin_sdk/log/build-20261108T135809-172303.log",
+      "test_summary": []
+    },
+    "anakin_env": {
+      "log": "anakin_env/log/build-20261108T135811-172549.log",
+      "test_summary": [
+        "100% tests passed, 0 tests failed out of 26"
+      ]
+    },
+    "anakin_mc": {
+      "log": "anakin_mc/log/build-20261108T135814-173332.log",
+      "test_summary": [
+        "100% tests passed, 0 tests failed out of 8"
+      ]
+    }
+  },
+  "final_commit_identity_rebuild": "pending_final_batch_approval"
+}

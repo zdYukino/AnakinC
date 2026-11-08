@@ -1,0 +1,6 @@
+{"file": ".trellis/spec/guides/foundationloco-deployment.md", "reason": "Repository ownership, execution invariants and validation boundaries"}
+{"file": ".trellis/tasks/11-08-foundationloco-anakin-deployment/research/decisions.md", "reason": "User-confirmed requirements, overrides and acceptance ownership"}
+{"file": ".trellis/tasks/11-08-foundationloco-anakin-deployment/research/observation-contract.md", "reason": "Sourced field/history/normalization/action definitions"}
+{"file": ".trellis/tasks/11-08-foundationloco-anakin-deployment/research/repository-evidence.md", "reason": "Current code anchors, transport limits and preserved dirty work"}
+{"file": ".trellis/tasks/11-08-foundationloco-anakin-deployment/design.md", "reason": "Owning task design and compatibility boundary"}
+{"file": ".trellis/tasks/11-08-foundationloco-anakin-deployment/research/source-build.md", "reason": "Pinned-source build constraints and verified upstream evidence"}

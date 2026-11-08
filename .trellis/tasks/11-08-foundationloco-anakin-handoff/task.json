@@ -1,0 +1,60 @@
+{
+  "id": "foundationloco-anakin-handoff",
+  "name": "foundationloco-anakin-handoff",
+  "title": "Integrate Anakin launch and deliver human acceptance",
+  "description": "Align SDK revision locks and submodule deployment references, exercise the inference chain, and deliver launch instructions and evidence for manual acceptance.",
+  "status": "in_progress",
+  "dev_type": "fullstack",
+  "scope": "foundationloco",
+  "package": null,
+  "priority": "P1",
+  "creator": "zdyukino",
+  "assignee": "zdyukino",
+  "createdAt": "2026-11-08",
+  "completedAt": null,
+  "branch": "codex/foundationloco-deployment",
+  "base_branch": "main",
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [],
+  "parent": "11-08-foundationloco-anakin-deployment",
+  "relatedFiles": [
+    "build.sh",
+    "scripts/run.py",
+    "README.md",
+    ".gitmodules",
+    "anakin_env/anakin_sdk.revision",
+    "anakin_mc/anakin_sdk.revision"
+  ],
+  "notes": "",
+  "meta": {
+    "delivery_order": 7,
+    "repositories": [
+      "AnakinC",
+      "anakin_sdk",
+      "anakin_mc",
+      "anakin_env",
+      "unitree_mujoco"
+    ],
+    "depends_on": [
+      "11-08-foundationloco-mode-transitions",
+      "11-08-foundationloco-minimal-ui"
+    ],
+    "requirements_confirmed_on": "2026-11-08",
+    "implementation_authorized": true,
+    "acceptance_scope": "representative_alignment_and_software_chain",
+    "manual_acceptance": "pending_user",
+    "implementation_approval": "User subsequent instruction: 开始实施; active persistent goal",
+    "software_delivery_state": "verified",
+    "release_commits": {
+      "AUSIM_mjlab_amp": "a230e9e8a7747fdf55aa9f9649ff3d2d1d4097a0",
+      "anakin_sdk": "d5b3554404353973bd604789866a953ca6258e25",
+      "anakin_env": "741d78dad0250648952d63fc7122b97b43ec3c31",
+      "anakin_mc": "a3915099103a11ced87043da154b78ad7b914207",
+      "unitree_mujoco": "396602669068cd15b5557a76287961f22984291b"
+    },
+    "local_commit_approval": "同意本地提交"
+  }
+}

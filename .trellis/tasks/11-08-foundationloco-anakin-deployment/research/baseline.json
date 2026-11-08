@@ -1,0 +1,22 @@
+{
+  "recorded_on": "2026-11-08",
+  "task_stage": "planning",
+  "implementation_started": false,
+  "manual_acceptance": "pending_user",
+  "training_repo": "/home/zdyukino/workspace/AUSIM_mjlab_amp",
+  "training_revision": "b8fca93eb3e733fbb6eb9fab97207b7f225d9eed",
+  "checkpoint": "model_29999.pt",
+  "checkpoint_sha256": "5044886b07eef35d1e2061dd2f9c17e48afea98581987ae14f56e6b70e542c8c",
+  "training_kinematics_fingerprint": "c732f68d2c1245f23f79dbef68437afba06a642cfd9382c0d003ccc9a2b92502",
+  "mjlab_revision": "8bb2bc9e187797689ec82c78c35019afd2fd0376",
+  "rsl_rl_revision": "6d9a8ea2e14a61624f87c42c64445c68c8d3560e",
+  "anakin_revision": "2854ebae5ac235ea0284fb6a66379bdf68733168",
+  "submodule_revisions": {
+    "anakin_sdk": "0f405a08f9a97f74ba0744d2cae0ce0688f47193",
+    "anakin_env": "fba790cddf03c27165b8fe3b811e04b46c98279e",
+    "anakin_mc": "68d6536acaebc37fbe2798bab44e0f6bb39e244f",
+    "unitree_mujoco": "1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d"
+  },
+  "preexisting_training_changes": "M .archify/explainer-g1-amp-flat-20261107/candidate.archify.md\n M README.md\n M docs/unitree-g1-amp-flat-task-report.delivery.json\n M docs/unitree-g1-amp-flat-task-report.finalize-summary.json\n M docs/unitree-g1-amp-flat-task-report.finalize.json\n M docs/unitree-g1-amp-flat-task-report.html",
+  "preexisting_env_changes": "M ui/src/App.tsx\n M ui/src/core/format.ts\n M ui/src/locales/zh-CN.json\n?? ui/tests/format.test.ts"
+}

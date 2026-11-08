@@ -1,0 +1,137 @@
+{
+  "result": "passed",
+  "scope": "offline model/sensor check; no DDS, closed-loop or hardware claim",
+  "mujoco_version": "3.16.0",
+  "baseline_revision": "1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d",
+  "baseline_xml_sha256": "423e28bd718b19f7a65cda539b6f794ddbb268b4b9bdbd85f4bd982b30729617",
+  "current_xml_sha256": "f9e935440429359b5225e77fb281c571251e31b030cc29d11e6ee53bc40f7fb9",
+  "unchanged_model_arrays": [
+    "qpos0",
+    "body_pos",
+    "body_quat",
+    "body_ipos",
+    "body_iquat",
+    "body_mass",
+    "body_inertia",
+    "jnt_pos",
+    "jnt_axis",
+    "jnt_range",
+    "dof_armature",
+    "dof_damping",
+    "dof_frictionloss",
+    "geom_pos",
+    "geom_quat",
+    "geom_size",
+    "geom_friction",
+    "geom_solref",
+    "geom_solimp",
+    "actuator_trnid",
+    "actuator_gear",
+    "actuator_ctrlrange",
+    "actuator_forcerange",
+    "actuator_gainprm",
+    "actuator_biasprm",
+    "sensor_type",
+    "sensor_adr",
+    "sensor_dim"
+  ],
+  "sensor_layout_unchanged": true,
+  "secondary_parent": "torso_link",
+  "secondary_position_m": [
+    -0.03959,
+    -0.00224,
+    0.14792
+  ],
+  "secondary_quaternion_wxyz": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "cases": [
+    {
+      "waist_angles_rad": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "waist_rates_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "torso_quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "torso_gyro_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pelvis_gyro_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "waist_angles_rad": [
+        0.0,
+        0.0,
+        0.31
+      ],
+      "waist_rates_rad_s": [
+        0.0,
+        0.0,
+        0.8
+      ],
+      "torso_quaternion_wxyz": [
+        0.9880115307742399,
+        0.0,
+        0.1543800992911434,
+        0.0
+      ],
+      "torso_gyro_rad_s": [
+        0.0,
+        0.8,
+        0.0
+      ],
+      "pelvis_gyro_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "waist_angles_rad": [
+        0.2,
+        -0.1,
+        0.25
+      ],
+      "waist_rates_rad_s": [
+        0.4,
+        -0.3,
+        0.8
+      ],
+      "torso_quaternion_wxyz": [
+        0.9866290936865048,
+        -0.06177262510117755,
+        0.11894618569863462,
+        0.09273068093787204
+      ],
+      "torso_gyro_rad_s": [
+        -0.38914091449900345,
+        0.7600666333412686,
+        0.31140757038032735
+      ],
+      "pelvis_gyro_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

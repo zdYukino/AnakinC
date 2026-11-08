@@ -1,0 +1,78 @@
+{
+  "result": "passed_transport_and_schema_gate",
+  "scope": "Task04 direct torso transport/schema; Foundation FSM and MC admission remain task05 integration gates",
+  "schema_version": 4,
+  "schema_id": "anakin.g1.canonical29.v4",
+  "sdk_base_revision": "0f405a08f9a97f74ba0744d2cae0ce0688f47193",
+  "sdk_source_dirty": true,
+  "consumer_locks_unchanged": true,
+  "sdk_build": {
+    "command": "./build.sh --jobs 2",
+    "exit_code": 0,
+    "log": "anakin_sdk/log/build-20261108T131610-148887.log"
+  },
+  "env_build": {
+    "command": "./build.sh --jobs 2 --test",
+    "exit_code": 0,
+    "offline_tests_passed": 25,
+    "offline_tests_total": 25,
+    "log": "anakin_env/log/build-20261108T132302-153980.log"
+  },
+  "loopback_fixture": {
+    "command": "ctest --test-dir build/anakin_env -R '^torso_imu_' -V --output-on-failure",
+    "working_directory": "anakin_env",
+    "exit_code": 0,
+    "interface": "lo",
+    "sdk_domain": 227,
+    "official_dds_payload": "unitree_hg::msg::dds_::IMUState_",
+    "source": "rt/secondary_imu",
+    "lowcmd_write_calls": 0,
+    "observed_receive_age_ns": 2263151,
+    "observed_receive_skew_ns": 393017,
+    "invalid_secondary_packets": 1,
+    "generic_bad_packets": 0,
+    "checks": [
+      "direct torso differs from preserved pelvis",
+      "secondary-only reception does not mutate frozen joint snapshot",
+      "decoder exceptions invalidate rather than manufacture ROS default identity",
+      "malformed secondary is isolated from generic lowstate counter",
+      "stopping secondary expires the original reception after 22ms"
+    ]
+  },
+  "pure_contract_checks": [
+    "wxyz to ROS xyzw and unscaled rad/s",
+    "finite/unit quaternion and finite gyro/accelerometer",
+    "immutable paired snapshot and original stamp",
+    "20ms inclusive age and 10ms inclusive skew",
+    "configurable timing limits",
+    "consumer held age and overflow-safe subtraction",
+    "duplicate/old lowstate reception does not refresh timestamp",
+    "torso reception sequence may repeat across joint generations",
+    "rollback clears secondary cache without invented epochs",
+    "primary-only legacy frame and malformed-secondary isolation"
+  ],
+  "simulation_site_evidence": "torso-site-validation.json",
+  "pending_integration_checks": [
+    "Foundation enum/routes and MC frame mapping",
+    "manual missing-torso rejection",
+    "finite Preparing failure without MC discovery",
+    "Active Foundation fault with sim.strict_deadlines=false",
+    "final SDK writer recheck including Foundation handover",
+    "retained-frame MC torso hold age",
+    "controlled real simulator/ENV/MC chain smoke; user manual acceptance"
+  ],
+  "hardware_started": false,
+  "source_sha256_at_validation": {
+    "anakin_sdk/msg/RobotStateFrame.msg": "7ce2f162524a33aa717674efc6a12b4f8efb62e257a1098fddc70ffab6d85012",
+    "anakin_sdk/msg/ControlTarget.msg": "19625ad7d4ee9a26da3bc9d5c70ddd0cab5a4aceb4af752b71901cd17de10648",
+    "anakin_sdk/include/anakin_sdk/torso_imu.hpp": "9e58cede87281b38f75243638d662edc0ab34d7501b00b98916391d597b13892",
+    "anakin_env/include/anakin_env/feedback.hpp": "389f5ba8df4b9bb5c51c212da1d6a9c579613d5ec631fdff4858b4b8a756a45f",
+    "anakin_env/include/anakin_env/torso_feedback.hpp": "e4e38253e9d3fb32f6c410e7bc296a3ea6d31e8756a849d63272e52055374a99",
+    "anakin_env/src/transport.cpp": "97ac51edff2939a0d7b964c615c1599a237e9beb748fd69a5e20054c74c062a1",
+    "anakin_env/src/native_codec.cpp": "4afe278faa1369ce331e703294c06ca98d05edd98d0284e86f6390a8760627a2",
+    "anakin_env/tests/torso.cpp": "eb30b07007866434350155b4b1373f21480abc2336958a327f529390adeb7788",
+    "anakin_env/tests/torso_transport_fixture.cpp": "2013916769ffffe23dc1902e1d45cc4e38c1b956b2599b8d80d1d16ad2715ccc",
+    "unitree_mujoco/unitree_robots/g1/g1_29dof.xml": "f9e935440429359b5225e77fb281c571251e31b030cc29d11e6ee53bc40f7fb9",
+    "unitree_mujoco/tests/torso_imu.py": "18d8659f4963abe020cc43e649727192bb7ff5bad731ec2004c1448020d81d36"
+  }
+}

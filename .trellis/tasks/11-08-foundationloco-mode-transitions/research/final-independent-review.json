@@ -1,0 +1,98 @@
+{
+  "result": "passed_independent_offline_review",
+  "scope": "Task04 direct torso transport/schema/sensor and Task05 SDK profiles, ENV modes/gates/inputs and MC runtime adapter; UI delta reviewed for preservation and capability semantics",
+  "reviewer": "/root/runtime_check",
+  "fixes": [
+    {
+      "finding": "SOURCE_CONTINUATION was still accepted for the destination model or with no prior producing model because model checks were destination-first",
+      "file": "anakin_env/src/gate.cpp",
+      "resolution": "Implementer changed admission to phase-first: source phase requires exact explicitly bound prior producer, other phases require destination",
+      "regression": "runtime_foundation_contracts rejects wrong known model, destination-as-source and absent producer, then accepts the exact prior producer",
+      "status": "fixed_and_independently_retested"
+    }
+  ],
+  "checks": [
+    {
+      "command": "ctest --test-dir build/anakin_env -R '^(runtime_foundation_contracts|torso_imu_contracts|input_mapper_contracts|runtime_controller_contracts|runtime_pd_contracts)$' --output-on-failure",
+      "cwd": "anakin_env",
+      "exit_code": 0,
+      "passed": 5,
+      "total": 5
+    },
+    {
+      "command": "ctest --test-dir build/anakin_mc -R '^(foundation_sdk_adapter_contracts|startup_mux_contracts|inference_wait_contracts|direct_policy_handover_contracts)$' --output-on-failure",
+      "cwd": "anakin_mc",
+      "exit_code": 0,
+      "passed": 4,
+      "total": 4
+    },
+    {
+      "command": "python3 scripts/generate_foundation_profile.py --check",
+      "cwd": "anakin_sdk",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "cwd": [
+        "anakin_sdk",
+        "anakin_env",
+        "anakin_mc"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "independent_invariants": [
+    "SDK legacy/loco/mimic gain array literals are byte-identical to their respective Git HEAD arrays",
+    "SDK approved Foundation contract is byte-identical to the MC sidecar; SHA256 914ac399bcb7cfb1d12898289e323bbd291eeae89821616a154c3ef9c3192433",
+    "All runtime requests select shared deployment gain family, while encoder chooses numeric gains from the actual chosen target model (including cached handover)",
+    "Initial Disarmed, R1+Down Foundation, explicit ASAP and CR7, CR7 automatic return Foundation; runtime blocks motion until neutral and renewed input",
+    "Foundation per-axis commands are ±2m/s forward/lateral and ±1rad/s yaw, configurable; legacy scales unchanged and no planar norm clamp",
+    "Foundation height action capability is disabled during requested preparation and active state; InputHub independently ignores unsupported height adjustment",
+    "MC adapter delegates once, uses named joint mapping and direct torso data, all29 joints controlled, does not double-normalize or clip raw actions",
+    "Startup retains ten observe callbacks plus ten interpolation callbacks, Foundation does not receive ASAP upper-body override",
+    "Torso reception freezes into each distinct lowstate and preserves original receive time; secondary-only reception does not advance state/history",
+    "Malformed torso data is isolated from generic bad lowstate/remote count and cannot manufacture valid default identity",
+    "Missing torso rejects entry, undiscovered Foundation Preparing has finite timeout, active/producing Foundation faults and final SDK writer rechecks direct freshness even permissive simulation",
+    "Sensor XML diff moves only secondary site into torso_link with training mount; physical plant, primary site and sensor order remain unchanged"
+  ],
+  "ui_preservation": {
+    "original_files_byte_identical": [
+      "ui/src/App.tsx",
+      "ui/src/core/format.ts",
+      "ui/tests/format.test.ts"
+    ],
+    "locale_delta_only": [
+      "foundationloco",
+      "Requested state"
+    ],
+    "own_patch": "/tmp/anakin-foundation-ui-own.patch",
+    "dom_limit": "DOM tests do not establish real browser/WebGL layout or simulator behavior"
+  },
+  "unresolved_code_findings": [],
+  "pending_delivery_gates": [
+    "Normal root simulator/ENV/MC/UI chain evidence, including native SDK publication and simulator-side receipt/feedback",
+    "Final SDK commit, consumer revision locks and parent gitlinks must identify the same deployment; present installed builds are developer builds against unchanged base HEAD plus dirty source",
+    "Manual user standing/walking/speed/transition-quality acceptance remains pending_user"
+  ],
+  "hardware_started": false,
+  "source_sha256_at_review": {
+    "anakin_sdk/include/anakin_sdk/contract.hpp": "b473804ddbaae02aaa8d0d2d461356a9951f003337d89142e4f9d3f044c8644f",
+    "anakin_sdk/include/anakin_sdk/torso_imu.hpp": "e61a7b7a79d12873aefe0313a3d47385cc1690a7d88df2523f5314c01e578e82",
+    "anakin_sdk/include/anakin_sdk/foundation_profile.hpp": "075e35a8879f93568f7f777f46f49b35080c17e467c00f84326d5e9eb595b1ec",
+    "anakin_sdk/include/anakin_sdk/simulation_profile.hpp": "9e128a615f52247a807d3df14a4c85104f10fc797724c90e4951eb78fc3d3896",
+    "anakin_sdk/msg/RobotStateFrame.msg": "7ce2f162524a33aa717674efc6a12b4f8efb62e257a1098fddc70ffab6d85012",
+    "anakin_env/src/gate.cpp": "be1e28a6b96844a2b61acdf212b3d12e1d960c4f56fe85cd6f4db4bd266d658b",
+    "anakin_env/src/runtime.cpp": "6e997a2bc39bc5634921386fcbd2d07551deac39c5be061183f3ec9e5397a2ed",
+    "anakin_env/src/native_node.cpp": "e1f6dcf49aba2f2d4db4f64854c603a5343be8e13bd17abbe6174b7efa23e75f",
+    "anakin_env/src/input/input.cpp": "6c208f44556831344ff5f3fc3a807c8c9216d8ebc788db660b010051d8a9c128",
+    "anakin_env/src/transport.cpp": "97ac51edff2939a0d7b964c615c1599a237e9beb748fd69a5e20054c74c062a1",
+    "anakin_env/include/anakin_env/feedback.hpp": "389f5ba8df4b9bb5c51c212da1d6a9c579613d5ec631fdff4858b4b8a756a45f",
+    "anakin_env/include/anakin_env/torso_feedback.hpp": "e4e38253e9d3fb32f6c410e7bc296a3ea6d31e8756a849d63272e52055374a99",
+    "anakin_env/config/inputs.yaml": "83b0beb596a1cdb14c9f49060c3e92f530c1d64f3c87ad3bce41308cc936d9f5",
+    "anakin_env/config/real.yaml": "ceb238ecfb07edb8a783654b3406fcfb3f8ddb8c8fd8dc041fd7c8efa30717ee",
+    "anakin_env/config/sim.yaml": "173c07f225dd6c03d937f7032f3aa789271aff915ab70e7d674f96fc00af3c9d",
+    "anakin_mc/src/policy.cpp": "c8d8f907e1ad9b8ee372bdf9a622319e599fa388c092ccf5b666b533f4799440",
+    "anakin_mc/src/node.cpp": "dc583b369f539468623ae51c7d7b2666e799326787a4026012891a382ec830d1",
+    "unitree_mujoco/unitree_robots/g1/g1_29dof.xml": "f9e935440429359b5225e77fb281c571251e31b030cc29d11e6ee53bc40f7fb9"
+  }
+}

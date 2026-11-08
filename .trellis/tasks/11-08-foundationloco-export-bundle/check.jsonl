@@ -1,0 +1,4 @@
+{"file": ".trellis/tasks/11-08-foundationloco-export-bundle/prd.md", "reason": "Observable requirements and acceptance criteria for this deliverable"}
+{"file": ".trellis/tasks/11-08-foundationloco-export-bundle/design.md", "reason": "Coordinate, lifecycle, compatibility and ownership checks"}
+{"file": ".trellis/tasks/11-08-foundationloco-anakin-deployment/research/decisions.md", "reason": "Do not reintroduce superseded gates or silently change scope"}
+{"file": ".trellis/tasks/11-08-foundationloco-anakin-deployment/manual-acceptance.md", "reason": "Separate software-chain evidence from pending human acceptance"}

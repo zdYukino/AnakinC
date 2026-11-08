@@ -1,0 +1,38 @@
+{
+  "checkpoint_sha256": "5044886b07eef35d1e2061dd2f9c17e48afea98581987ae14f56e6b70e542c8c",
+  "graph_initializer_checks": {
+    "obs_normalizer._mean": "bitwise_equal",
+    "mlp.0.weight": "bitwise_equal",
+    "mlp.0.bias": "bitwise_equal",
+    "mlp.2.weight": "bitwise_equal",
+    "mlp.2.bias": "bitwise_equal",
+    "mlp.4.weight": "bitwise_equal",
+    "mlp.4.bias": "bitwise_equal",
+    "mlp.6.weight": "bitwise_equal",
+    "mlp.6.bias": "bitwise_equal"
+  },
+  "normalizer_denominator": "bitwise_equal_to_checkpoint_std_plus_0.01",
+  "normalization_count": 1,
+  "verify": {
+    "onnx_reference_vs_torch_max_abs": 5.960464477539062e-07,
+    "urdf_vs_mujoco_fk_max_abs_m": 2.3592239273284576e-16,
+    "urdf_vs_mujoco_torso_rotation_max_abs": 2.220446049250313e-16,
+    "frame_vs_measurements_max_abs": 2.3633836709890943e-07,
+    "sample_count": 4,
+    "onnx_evaluator": "onnx.reference.ReferenceEvaluator (CPU); ORT execution is a separate MC check"
+  },
+  "mj_objectVelocity_torso_local_gyro_max_abs": {
+    "neutral_reset": 0.0,
+    "nonzero_waist": 0.0,
+    "moving_waist": 1.1102230246251565e-16,
+    "tilted_root": 7.632783294297951e-17
+  },
+  "isolated_verify_without_torch_mujoco_or_training_ROOT": {
+    "onnx_reference_vs_torch_max_abs": 5.960464477539062e-07,
+    "urdf_vs_mujoco_fk_max_abs_m": 2.3592239273284576e-16,
+    "urdf_vs_mujoco_torso_rotation_max_abs": 2.220446049250313e-16,
+    "frame_vs_measurements_max_abs": 2.3633836709890943e-07,
+    "sample_count": 4,
+    "onnx_evaluator": "onnx.reference.ReferenceEvaluator (CPU); ORT execution is a separate MC check"
+  }
+}

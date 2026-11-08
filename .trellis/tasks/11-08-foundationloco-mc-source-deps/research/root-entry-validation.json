@@ -1,0 +1,26 @@
+{
+  "scope": "root bootstrap source dependency seam; no runtime launcher or mode file changes",
+  "authored_files": {
+    "boostup.sh": "1b781b04bcea778839194fcbf5878dfbb391e8a8f508c7f5e2b851a80072b108",
+    "README.md": "0283406ee48fe2d5cd1252423861e4239e822eb469d868385818e3a55ec6ff29",
+    "scripts/check_dependencies.py": "d62d9c7ac9d666291e8e6caac7b89e90a81b7bb5a62cd2671b4886c4576d5804",
+    "tests/unitree_setup.py": "b2065f499cdee1b7486e05e78dde4720b02676452c38a61b0ab4d12815f3fa99",
+    "tests/orchestration.py": "96e74d6e523ab91c8cdea5c8e1d2cdb515b2cda1ae28ad0122649cc25715d622"
+  },
+  "checks": {
+    "syntax": "bash -n boostup.sh; python3 -m py_compile scripts/check_dependencies.py tests/unitree_setup.py tests/orchestration.py: PASS",
+    "orchestration": "PASS staged entry with root support scripts symlinked; isolated fake child processes",
+    "unitree_setup": "PASS SDK bootstrap/reuse/prefix precedence, source cache forwarding, binary refusal and dirty-submodule protection",
+    "actual_prerequisites": {
+      "returncode": 0,
+      "output": "System prerequisites ready: ROS=/opt/ros/humble, Unitree SDK2=/usr/local"
+    },
+    "old_cmake_override": "PASS CMake 3.22 rejected with 3.26+ and ANAKIN_CMAKE instructions"
+  },
+  "real_boostup_executed": false,
+  "root_sync": "pending parent because old agent root write denied",
+  "notes": [
+    "Only copy the five authored files; anakin_* support paths are symlinks",
+    "README ownership released to root/T7 after these source-only edits"
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "result": "passed_independent_final_release_audit",
+  "reviewer": "/root/runtime_check",
+  "user_approved_local_commits": "同意本地提交",
+  "revisions_independently_verified": {
+    "AUSIM_mjlab_amp": "a230e9e8a7747fdf55aa9f9649ff3d2d1d4097a0",
+    "anakin_sdk": "d5b3554404353973bd604789866a953ca6258e25",
+    "anakin_env": "741d78dad0250648952d63fc7122b97b43ec3c31",
+    "anakin_mc": "a3915099103a11ced87043da154b78ad7b914207",
+    "unitree_mujoco": "396602669068cd15b5557a76287961f22984291b"
+  },
+  "parent": {
+    "state_at_audit": "Final parent commit pending; its reviewed staged160000gitlinks already select the exact committed child HEADs",
+    "final_atomic_operation": "Commit the reviewed parent tree and this final review evidence under the approved local commit plan",
+    "self_hash": "Not embedded; obtain the containing parent commit identity with git rev-parse HEAD after it is committed",
+    "staged_gitlinks": {
+      "anakin_sdk": "d5b3554404353973bd604789866a953ca6258e25",
+      "anakin_env": "741d78dad0250648952d63fc7122b97b43ec3c31",
+      "anakin_mc": "a3915099103a11ced87043da154b78ad7b914207",
+      "unitree_mujoco": "396602669068cd15b5557a76287961f22984291b"
+    }
+  },
+  "release_identity_checks": {
+    "all5_actual_HEADs_equal_release_record": true,
+    "all4_staged_gitlinks_mode160000_stage0_equal_child_HEADs": true,
+    "sdk_committed_source_and_installed_revision": "d5b3554404353973bd604789866a953ca6258e25",
+    "env_committed_source_and_installed_sdk_lock": "d5b3554404353973bd604789866a953ca6258e25",
+    "mc_committed_source_and_installed_sdk_lock": "d5b3554404353973bd604789866a953ca6258e25",
+    "sdk_mc_simulator_worktrees_clean": true,
+    "all6_bundle_files_source_committed_and_installed_byte_identical": true,
+    "manifest_sha256": "36ca11446e1a92e85f594d42a2da1d0f18365dae850b8a9e438b26d71ee5fe99",
+    "manifest_training_commit_refreshed_and_all11_source_file_digests_match": true,
+    "approved4_policy_contract_URDF_reference_artifacts_unchanged": true,
+    "managed_source_build_true_identity_and8components_verified": true,
+    "installed_and_source_dependency_lock_exact_bytes_and_digest_match": true,
+    "reviewed_parent_staged_docs_record_and_root_implementation_equal_current_bytes": true
+  },
+  "continuity_with_runtime_evidence": {
+    "all20_release_critical_files_equal_committed_objects_and_prior_independent_review_digests": true,
+    "G1_XML_also_equal_prior_independent_review_and_current_simulator_commit": true,
+    "simulator_main_parameters_default_config_and_scene_unchanged_from_baseline": true,
+    "successful_and_failed_raw_capture_all10_digests_preserved": true,
+    "previous_independent_live_analysis": "final-independent-review.json",
+    "original_capture_scope": "71 distinct Foundation666/29/15 targets each matched a distinct exact native simulator receipt; native gains/PD formula/SDK transaction association verified previously; no stable walking/hardware/browser result inferred",
+    "new_live_actuation_or_walking_run": false
+  },
+  "independent_final_commands": [
+    {
+      "command": "./em_run.sh --sim --dry-run",
+      "cwd": "AnakinC",
+      "exit_code": 0,
+      "scope": "Installed preflight only; no child nodes or actuation started"
+    },
+    {
+      "command": "python3 scripts/verify_runtime_deps.py --prefix install/anakin_mc",
+      "cwd": "anakin_mc",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff HEAD^ HEAD --check -- . ':!cmake/patches/*.patch'",
+      "cwd": "anakin_mc",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --cached --check -- README.md boostup.sh scripts tests docs AGENTS.md .gitattributes",
+      "cwd": "AnakinC",
+      "exit_code": 0
+    }
+  ],
+  "final_build_evidence_reviewed": {
+    "command": "ANAKIN_DEPS_OFFLINE=1 ./build.sh --jobs 2 --test",
+    "root_log": "/tmp/foundation-final-committed-root-build.log",
+    "logs": {
+      "anakin_sdk": "anakin_sdk/log/build-20261108T151918-182835.log",
+      "anakin_env": "anakin_env/log/build-20261108T151920-183073.log",
+      "anakin_mc": "anakin_mc/log/build-20261108T151922-183851.log"
+    },
+    "env_passed": 26,
+    "mc_passed": 8,
+    "installed_revisions_read_directly_after_this_build": true,
+    "broad_build_repeated_by_reviewer": false
+  },
+  "user_wip_exclusion": {
+    "all6_training_WIP_files_current_digest_match_and_excluded_from_export_commit": true,
+    "ENV_only_original4_UI_dirty_paths_remain": true,
+    "App_format_and_untracked_format_test_byte_identical_to_original_snapshots": true,
+    "locale_removing_exact2_own_keys_restores_original_snapshot_bytes": true,
+    "ENV_commit_has_only_own2_locale_keys_and_no_user_numeric_notation_hunk": true,
+    "clean_UI_validation_record_and_own_patch_sha_match": true,
+    "clean_UI_recorded_tests": 35,
+    "UI_temporary_raw_log_scope": "The clean-worktree validation JSON and exact patch digest are preserved; its temporary per-command logs were removed by worktree cleanup and were not rehashed by this final reviewer"
+  },
+  "format_review": {
+    "native_project_checks": "passed",
+    "default_parent_cached_check": "Only the six explicitly reviewed evidence/template formatting warnings remain: two required single-space unified-diff context lines, two Markdown hardbreak trailing spaces, one upstream template EOF blank and one authoritative raw-log EOF blank",
+    "authoritative_patch_log_or_upstream_template_bytes_modified_by_reviewer": false
+  },
+  "final_documentation": {
+    "actual_software_chain_and_final_committed_child_identity_truthful": true,
+    "29_final_staged_relative_doc_targets_exist": true,
+    "stable_walking_velocity_envelope_real_CR7_return_and_visual_browser_acceptance_still_pending": true,
+    "manual_acceptance": "pending_user",
+    "hardware_started": false,
+    "previous_failed_trials_preserved": true
+  },
+  "unresolved_code_or_content_findings": [],
+  "remaining_release_operation": "The main agent must stage this new final review evidence and make the already approved final parent commit. No fictitious parent selfhash is needed in tracked content.",
+  "release_validation_sha256_at_review": "3860a5fd01666b53daacd5336660aa557bc15e15e7cae7d4d957b29d5ec2f3fd"
+}
