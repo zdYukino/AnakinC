@@ -9,4 +9,4 @@
 	url = https://github.com/zdYukino/anakin_mc.git
 [submodule "unitree_mujoco"]
 	path = unitree_mujoco
-	url = https://github.com/unitreerobotics/unitree_mujoco.git
+	url = https://github.com/zdYukino/anakin_sim.git
