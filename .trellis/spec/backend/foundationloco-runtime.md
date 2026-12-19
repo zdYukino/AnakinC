@@ -9,9 +9,9 @@ The exported numerical contract remains in [the bundle spec](foundationloco-bund
 ## 2. Signatures
 
 ```sh
-./em_run.sh --sim --input web
+./em_run.sh --sim --full --web-control --input web
 ./em_run.sh --sim --dry-run
-ANAKIN_SIM_COMMAND_TRACE=/absolute/path/sim.jsonl ./em_run.sh --sim \
+ANAKIN_SIM_COMMAND_TRACE=/absolute/path/sim.jsonl ./em_run.sh --sim --full --web-control \
   --mc-ros-arg=-p --mc-ros-arg=trace_jsonl:=/absolute/path/mc.jsonl
 ```
 

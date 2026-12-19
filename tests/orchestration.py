@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import socket
 import signal
 import subprocess
 import sys
@@ -46,6 +47,20 @@ def fixture(root):
     (root / "tests").mkdir()
     for name in ("em_run.sh", "build.sh"):
         shutil.copy2(SOURCE / name, root / name)
+    shutil.copy2(SOURCE / "scripts/mc_supervisor.py", root / "scripts/mc_supervisor.py")
+    (root / "scripts/real_robot").mkdir()
+    (root / "scripts/real_robot/observe.py").write_text("""
+import sys, json, time, os
+from pathlib import Path
+path = Path(sys.argv[1])
+records = Path(os.environ["TEST_RECORDS"])
+while True:
+    temp = path.with_suffix(".new")
+    temp.write_text(json.dumps(dict(ready=(records/"anakin_env.json").exists(),
+        seen=time.monotonic(), mc=(records/"anakin_mc.json").exists())))
+    temp.replace(path)
+    time.sleep(.01)
+""")
     shutil.copy2(SOURCE / "scripts/run.py", root / "scripts/run.py")
     shutil.copy2(SOURCE / "scripts/unitree_sdk2.sh", root / "scripts/unitree_sdk2.sh")
     for package in ("anakin_sdk", "anakin_env", "anakin_mc"):
@@ -59,6 +74,7 @@ def fixture(root):
     sdk.mkdir(parents=True)
     (sdk / "anakin_sdkConfig.cmake").touch()
     (sdk.parent / "local_setup.bash").touch()
+    (sdk.parents[2] / "local_setup.bash").touch()
     sim = root / "unitree_mujoco/simulate/build"
     sim.mkdir(parents=True)
     scene = root / "unitree_mujoco/unitree_robots/g1/scene_29dof.xml"
@@ -68,19 +84,20 @@ def fixture(root):
 import json, os, signal, sys, time
 from pathlib import Path
 name = "sim" if "unitree_mujoco" in sys.argv[0] else "ui"
-(Path(os.environ["TEST_RECORDS"]) / (name + ".json")).write_text(json.dumps(dict(pid=os.getpid(), argv=sys.argv[1:], libraries=os.environ.get("LD_LIBRARY_PATH", ""))))
+(Path(os.environ["TEST_RECORDS"]) / (name + ".json")).write_text(json.dumps(dict(pid=os.getpid(), argv=sys.argv[1:], mc=os.getenv("ANAKIN_MC_SOCKET"), remote=os.getenv("ANAKIN_SIM_REMOTE_SOCKET"), libraries=os.environ.get("LD_LIBRARY_PATH", ""))))
 signal.signal(signal.SIGINT, lambda *_: sys.exit(0))
 signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
 while True: time.sleep(0.05)
 '''
-    for path in (sim / "unitree_mujoco", root / "ui.sh"):
+    (root / "anakin_env/ui").mkdir()
+    for path in (sim / "unitree_mujoco", root / "anakin_env/ui/em_run.sh"):
         path.write_text(extra_child)
         path.chmod(0o755)
     config = root / "anakin_env/install/anakin_env/share/anakin_env/config"
     config.mkdir(parents=True)
-    (config / "sim.yaml").write_text("mode: sim\ntransport: {ros_domain: 87}\n")
-    (config / "real.yaml").write_text("mode: real\ntransport: {ros_domain: 87}\n")
-    (config / "inputs.yaml").write_text("primary: auto\n")
+    (config / "sim.yaml").write_text("mode: sim\ntransport: {ros_domain: 177}\n")
+    (config / "real.yaml").write_text("mode: real\ntransport: {ros_domain: 177}\n")
+    (config / "inputs.yaml").write_text("primary: auto\nenabled_sources: [remote, web]\nremote: {channel: lowstate}\n")
     return config
 
 
@@ -121,10 +138,10 @@ def all_reaped(root):
         raise AssertionError(f"Child survived supervision: {data['pid']}")
 
 
-def start(root, args, extra=None, stdin=None, full=False):
+def start(root, args, extra=None, stdin=None, full=False, auto_mc=True):
     env = environment(root)
     env.update(extra or {})
-    return subprocess.Popen([str(root / "em_run.sh"), *([] if full else ["--no-simulator", "--no-ui"]), *args], cwd="/tmp", env=env,
+    return subprocess.Popen([str(root / "em_run.sh"), *(["--full"] if auto_mc else []), *([] if full else ["--no-simulator", "--no-ui"]), *args], cwd="/tmp", env=env,
                             stdin=stdin or subprocess.DEVNULL, stdout=subprocess.PIPE,
                             stderr=subprocess.PIPE, text=True)
 
@@ -146,26 +163,55 @@ def check_runtime(root, config):
     out, _ = finish(process, root, 0)
     require("--sim" in out and not captures(root), "Dry run must not start a node")
     require(not (root / "anakin_mc/log").exists(), "Dry run must not generate run logs")
+    reserved = root / "reserved.yaml"
+    reserved.write_text("mode: sim\ntransport: {ros_domain: 87}\n")
+    finish(start(root, ["--config", str(reserved)]), root, 2)
+    require(not captures(root), "Simulation must not publish to the real ROS domain")
+    with socket.socket() as busy:
+        busy.bind(("127.0.0.1", 0))
+        busy.listen()
+        out, _ = finish(start(root, ["--port", str(busy.getsockname()[1])], full=True), root, 2)
+        require(not captures(root) and "http://" not in out, "Do not advertise occupied UI port")
+    process = start(root, [], full=True, auto_mc=False)
+    try:
+        wait_for(root, lambda rows: len(rows) >= 3)
+        rows = captures(root)
+        require("anakin_mc" not in rows and "--read-only" in rows["ui"]["argv"], "Read-only without MC")
+        require(not rows["ui"]["remote"] and "--real-checks" in rows["anakin_env"]["argv"], "Default strict gates")
+        def request():
+            with socket.socket(socket.AF_UNIX) as client:
+                client.settimeout(2)
+                client.connect(rows["ui"]["mc"])
+                client.sendall(b"start\n")
+                return json.loads(client.recv(4096))["state"]
+        wait_for(root, lambda _: request() in ("starting", "running"))
+        wait_for(root, lambda data: "anakin_mc" in data)
+        require(request() in ("starting", "running"), "Idempotent MC request")
+    finally:
+        process.terminate()
+        finish(process, root, 143)
     unitree = str(root / "unitree install")
-    process = start(root, ["--input", "remote"], {"UNITREE_SDK2_PREFIX": unitree}, full=True)
+    process = start(root, ["--input", "remote"], {"UNITREE_SDK2_PREFIX": unitree, "TEST_PREFLIGHT_FAIL": "anakin_mc"}, full=True)
     try:
         wait_for(root, lambda rows: len(rows) == 4)
         rows = captures(root)
-        require(rows["sim"]["argv"][:8] == ["-r", "g1", "-i", "31", "-n", "lo", "-t", "1"], "Default G1 simulator arguments")
-        require(rows["ui"]["argv"][:2] == ["--domain", "87"], "UI follows ENV ROS domain")
+        require(rows["sim"]["argv"][:8] == ["-r", "g1", "-i", "41", "-n", "lo", "-t", "1"], "Default G1 simulator arguments")
+        require(rows["ui"]["argv"][:2] == ["--domain", "177"], "UI follows ENV ROS domain")
         require(rows["sim"]["libraries"].split(":")[:2] == [unitree + "/lib", unitree + "/lib64"],
                 "Simulator receives Unitree runtime library paths")
     finally:
         process.send_signal(signal.SIGTERM)
         finish(process, root, 143)
-    process = start(root, ["--sim", "--real-checks"], full=True)
+    process = start(root, ["--sim", "--real-checks", "--web-control"], full=True)
     try:
         wait_for(root, lambda rows: len(rows) == 4)
         rows = captures(root)
+        require("--read-only" not in rows["ui"]["argv"] and rows["ui"]["remote"] == rows["sim"]["remote"]
+                and rows["ui"]["remote"], "Web control requires shared simulator socket")
         require("--sim" in rows["anakin_env"]["argv"] and "--real-checks" in rows["anakin_env"]["argv"],
                 "Real checks are forwarded only to the simulation ENV")
-        require(rows["sim"]["argv"][:8] == ["-r", "g1", "-i", "31", "-n", "lo", "-t", "1"],
-                "Real-checks simulation remains on loopback SDK domain 31")
+        require(rows["sim"]["argv"][:8] == ["-r", "g1", "-i", "41", "-n", "lo", "-t", "1"],
+                "Real-checks simulation remains on loopback SDK domain 41")
     finally:
         process.send_signal(signal.SIGTERM)
         finish(process, root, 143)
@@ -175,7 +221,7 @@ def check_runtime(root, config):
     try:
         wait_for(root, lambda rows: len(rows) == 2)
         rows = captures(root)
-        require(str(custom_rules) in rows["anakin_env"]["argv"] and rows["anakin_env"]["domain"] == "87",
+        require(str(custom_rules) in rows["anakin_env"]["argv"] and rows["anakin_env"]["domain"] == "177",
                 "Custom real checks do not replace simulation transport/domain")
     finally:
         process.send_signal(signal.SIGTERM)
@@ -187,7 +233,10 @@ def check_runtime(root, config):
     finish(process, root, 2)
     require(not captures(root), "A real rules path requires explicit real checks")
     unsafe = root / "unsafe-sim.yaml"
-    unsafe.write_text("mode: sim\ntransport: {ros_domain: 87, interface: eth0, sdk_domain: 31}\n")
+    unsafe.write_text("mode: sim\ntransport: {ros_domain: 177, interface: eth0, sdk_domain: 31}\n")
+    process = start(root, ["--config", str(unsafe)], full=True)
+    finish(process, root, 2)
+    require(not captures(root), "Default simulation must not start MuJoCo on a hardware network")
     process = start(root, ["--real-checks", "--config", str(unsafe)])
     finish(process, root, 2)
     require(not captures(root), "Real-checks simulation rejects non-loopback transport before spawn")
@@ -228,14 +277,14 @@ def check_runtime(root, config):
         process = start(root, ["--input", "remote"], {variable: str(code)})
         finish(process, root, code)
         require(len(captures(root)) == 2, "Both stubs must participate in child-exit regression")
-    override.write_text("mode: sim\ntransport: {ros_domain: 87, ros_domain: 89}\n")
+    override.write_text("mode: sim\ntransport: {ros_domain: 177, ros_domain: 89}\n")
     process = start(root, ["--config", str(override), "--input", "remote"])
     finish(process, root, 2)
     require(not captures(root), "Reject duplicate YAML keys before spawning")
     process = start(root, ["--config", str(config / "real.yaml"), "--input", "remote"])
     finish(process, root, 2)
     require(not captures(root), "Reject mode mismatch before spawning")
-    process = start(root, ["--input", "remote"], {"TEST_PREFLIGHT_FAIL": "anakin_mc"})
+    process = start(root, ["--dry-run"], {"TEST_PREFLIGHT_FAIL": "anakin_mc"})
     finish(process, root, 2)
     require(not captures(root), "Reject invalid installation before spawning")
     process = start(root, [], {"TEST_STUBBORN": "1"})

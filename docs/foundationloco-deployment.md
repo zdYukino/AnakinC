@@ -52,12 +52,12 @@ cmake --build unitree_mujoco/simulate/build --parallel 2
 还不够。无头环境需先准备可用虚拟显示，再按本机设置 `DISPLAY`、`XAUTHORITY`；
 本文不固定显示编号。根启动器保持当前 `scene_29dof.xml`，不替换机器人动力学。
 
-正常启动同时运行模拟器、ENV、MC 和 UI，浏览器打开 <http://127.0.0.1:8765/>。
-默认 `auto` 仲裁 Unitree 遥控、实体 Joy 和显式启用的网页控制；需要固定来源时：
+默认启动模拟器、ENV 和只读 UI，浏览器打开 <http://127.0.0.1:8877/> 并按需启动 MC。
+实体手柄和虚拟 Joy 都经 LowState 回读。网页虚拟遥控器请用 `./em_run.sh --full --web-control` 并保留 auto。以下分别固定网页直连和手柄来源。
 
 ```sh
-./em_run.sh --sim --input web
-./em_run.sh --sim --input gamepad
+./em_run.sh --sim --full --web-control --input web
+./em_run.sh --sim --full --input gamepad
 ```
 
 网页先连接数据源，再点击“网页控制”获取控制租约。页面隐藏、失焦、断连或关闭
@@ -183,7 +183,7 @@ subscriber 缓存读取命令，在原互斥锁内、写入 `mj_data.ctrl` 后�
 capture_dir=$(mktemp -d "$PWD/anakin_mc/log/foundationloco-capture.XXXXXX")
 timeout --signal=INT --kill-after=5s 45s env \
   ANAKIN_SIM_COMMAND_TRACE="$capture_dir/sim-receipts.jsonl" \
-  ./em_run.sh --sim --input web \
+  ./em_run.sh --sim --full --web-control --input web \
   --mc-ros-arg=-p --mc-ros-arg="trace_jsonl:=$capture_dir/mc-inference.jsonl"
 ```
 

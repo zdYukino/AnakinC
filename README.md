@@ -16,7 +16,9 @@ cd AnakinC
 
 `boostup.sh` 按父仓锁定的提交初始化 submodule、检查系统依赖，并调用 MC 的源码依赖准备器，自动校验、拉取并构建 ORT 1.20.1、Pinocchio 3.8.0 及使用的传递依赖。未检测到 Unitree SDK2 时会从官方仓库拉取并安装到 `thirdparty/`，再次执行会复用本地安装；有未提交子仓改动时停止，干净子仓则更新到部署锁。无需 `git submodule update --remote`。
 
-`em_run.sh` 默认启动 G1 MuJoCo、仿真模式 ENV、MC 和遥测 UI；浏览器打开 http://127.0.0.1:8765/ 并连接数据源。SDK 是接口库，无需启动。默认在 Unitree 遥控、实体 Joy 和显式激活的网页输入之间自动仲裁，无需终端输入。Ctrl+C、SIGTERM 或任一组件退出都会清理本次启动的进程。UI 首次启动可能安装依赖并构建前端。
+仿真入口默认启动 G1 MuJoCo、Disarmed Env 和只读网页。打开 [仿真 UI](http://127.0.0.1:8877/)，连接 `ws://127.0.0.1:8877/ws` 后可启动 MC 并查看日志。网页控制需显式开启。首次启动 UI 可能安装依赖并构建前端。Ctrl+C 或 SIGTERM 清理本次启动的子进程。详见[仿真操作及自动验收](docs/sim-parity.md)。
+
+仿真开发直接执行 `./em_run.sh`，默认不单独运行安装预检，也不访问真机网络。显式 `--dry-run` 可检查安装。真机使用 [G1 真机连接与运行手册](docs/real-robot.md) 和 `./em_run_true.sh`，默认检查网络及 DDS，启动 Env 与只读 UI，在网页中按需启动 MC。根目录不再提供独立 UI 脚本。
 
 默认行走入口为 FoundationLoco，保留 ASAP Loco 和 CR7；启动仍处于 Disarmed。
 构建、Align/Hold、模式切换、胸部 IMU、速度配置及人工验收步骤见
@@ -36,23 +38,26 @@ cmake --build unitree_mujoco/simulate/build --parallel 4
 ./build.sh env --build-type Release    # SDK → ENV
 ./build.sh sdk                         # 只构建 SDK
 ./em_run.sh --dry-run                  # 检查安装并显示命令，不启动节点
-./em_run.sh --sim --input gamepad
+./em_run.sh --full                     # 收到反馈后自动启动 MC
+./em_run.sh --web-control              # 开放网页控制及虚拟遥控器
+./em_run.sh --full --web-control       # 自动启动 MC 并开启网页控制
 ./em_run.sh --sim --real-checks         # 仿真回环 + 实机状态机和检查
 ./em_run.sh --no-simulator             # 使用已启动的仿真器
 ./em_run.sh --no-ui                    # 不启动 UI
-./em_run.sh --real --input remote --config /absolute/path/robot-real.yaml
+./em_run_true.sh                       # 真机 Env + 只读 UI，MC 按需启动
+./em_run_true.sh --full                # 真机 Env + MC + 只读 UI
 ```
 
-实机配置的 `transport.interface` 必须明确指定机器人网卡。主启动器读取所选安装或 `--config` 的 `transport.ros_domain`，保证 MC 与 ENV 一致；SDK DDS domain 与 ROS domain 是两套编号。默认仿真使用 SDK `lo/domain 31`、ROS `domain 87`。
+真机启动器使用 `--interface` 选择网卡，默认 `enp2s0`。仿真启动器读取所选安装或 `--config` 的 `transport.ros_domain`，保证 MC 与 ENV 一致；SDK DDS domain 与 ROS domain 是两套编号。默认仿真使用 SDK `lo/domain 41`、ROS `domain 177`。
 
-`--sim --real-checks` 仍只使用仿真回环，从安装目录的 `real.yaml` 加载状态转换、守卫和时序；权限请求经过相同的本地异步流程，但使用模拟服务，不访问机器人的权限服务。要验证自定义实机规则，可增加 `--real-config /absolute/path/robot-real.yaml`。发起受控状态请求时需要新鲜的主输入；输入断连时清零运动指令并保留当前状态。仿真 reset 导致的 tick 回退、坏反馈等仍按 real 规则处理。
+`--sim --real-checks` 仍只使用仿真回环，从安装目录的 `real.yaml` 加载状态转换、守卫和时序；默认已经启用这些检查。权限请求经过相同的本地异步流程，但使用模拟服务，不访问机器人的权限服务。要验证自定义实机规则，可增加 `--real-config /absolute/path/robot-real.yaml`。发起受控状态请求时需要新鲜的主输入；输入断连时清零运动指令并保留当前状态。仿真 reset 导致的 tick 回退、坏反馈等仍按 real 规则处理。
 
-如需单独启动模拟器，可使用对应的 G1 29 自由度场景。本地安装 SDK2 时，先将其 `lib` 加入动态库路径：
+如需单独启动模拟器，可使用对应的 G1 29 自由度场景。下列命令仅供独立查看场景。联合控制还需[私有服务套接字](docs/sim-parity.md)。本地安装 SDK2 时，先将其 `lib` 加入动态库路径：
 
 ```sh
 export LD_LIBRARY_PATH="${UNITREE_SDK2_PREFIX:-$PWD/thirdparty/unitree_sdk2-install}/lib:${LD_LIBRARY_PATH:-}"
 ./unitree_mujoco/simulate/build/unitree_mujoco \
-  -r g1 -i 31 -n lo -t 1 \
+  -r g1 -i 41 -n lo -t 1 \
   -s "$PWD/unitree_mujoco/unitree_robots/g1/scene_29dof.xml"
 ```
 
@@ -62,7 +67,7 @@ export LD_LIBRARY_PATH="${UNITREE_SDK2_PREFIX:-$PWD/thirdparty/unitree_sdk2-inst
 
 ```text
 AnakinC/
-├── boostup.sh / build.sh / em_run.sh
+├── boostup.sh / build.sh / em_run.sh / em_run_true.sh
 ├── thirdparty/              # 自动安装的 Unitree SDK2（不纳入 Git）
 ├── scripts/                 # 初始化检查和联合启动实现
 ├── tests/                   # 使用假子进程的编排回归

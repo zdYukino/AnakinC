@@ -17,6 +17,7 @@ This directory contains guidelines for backend development. Fill in each file wi
 | [FoundationLoco Bundle](./foundationloco-bundle.md) | Export CLI, model/geometry identity and executable artifact validation | Implemented and independently checked |
 | [MC Source Dependencies](./foundationloco-source-build.md) | Source graph, cache identity, installed closure and launcher integrity | Source-built and checked |
 | [FoundationLoco Runtime](./foundationloco-runtime.md) | Schema4, torso pairing, producer-bound handover and chain evidence | Implemented; human motion acceptance pending |
+| [G1 Simulation Parity](./sim-g1-parity.md) | Simulation sessions, remote frames, authority and MC startup | Implemented |
 | [Directory Structure](./directory-structure.md) | Module organization and file layout | To fill |
 | [Database Guidelines](./database-guidelines.md) | ORM patterns, queries, migrations | To fill |
 | [Error Handling](./error-handling.md) | Error types, handling strategies | To fill |
