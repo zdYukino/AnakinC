@@ -1,6 +1,6 @@
 # 2026-12-19 仿真验收记录
 
-测试使用虚拟显示、lo SDK 41、ROS 177、UI 8877，真机服务保持原状。所有状态切换与故障注入仅作用于本机模拟器。操作与复跑命令见 [仿真说明](../../../docs/sim-parity.md)。
+测试使用虚拟显示、lo SDK 41、ROS 177、UI 8877，真机服务保持原状。所有状态切换与故障注入仅作用于本机模拟器。操作与复跑命令见 [仿真说明](../../../../../docs/sim-parity.md)。
 
 ## 结果
 
@@ -16,7 +16,7 @@
 
 - ANAKIN_DEPS_OFFLINE=1 ./build.sh --jobs 2 --test 通过，Env 26 项，MC 8 项。模拟器 CTest、根仓 orchestration 和 unitree_setup、真机启动与网络模拟测试 10 项通过。
 - TypeScript、生产构建、46 项 Vitest 和 54 项 Python 网关测试通过。为避开系统 ROS launch_testing 与 pytest 的版本冲突，禁用外部插件自动加载。三个仓库 git diff --check 通过。
-- [自动验收脚本](../../../tests/sim_acceptance.py) 的 7 个场景均通过。下方摘录为本次实测，计数不构成性能门槛。
+- [自动验收脚本](../../../../../tests/sim_acceptance.py) 的 7 个场景均通过。下方摘录为本次实测，计数不构成性能门槛。
 - 当前未连接 Xbox，未验证实体按键与手感。浏览器自动化环境没有可操作的浏览器，网页验证覆盖组件、HTTP、WebSocket 和实际进程链路，未做浏览器视觉走查。未验收站立行走质量或真机运动。仿真原厂服务为本地模拟。仿真发生服务冲突时会撤权，真机现有服务观测仍为只读。
 - 交付会话重新启动为 --web-control，原厂 ai / 0，Env Disarmed，MC stopped，无网页租约，LowCmd 0。采样时 tick 从 4646 到 5832，state_seq 从 1512 到 1968。
 
